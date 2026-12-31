@@ -4,8 +4,8 @@ import Footer from "@/src/components/Footer";
 
 const title = "Clases y mentoría en desarrollo web — Encodev";
 const description =
-  "Clases 1 a 1 o grupales para personas y equipos, orientadas a proyectos reales.";
-const url = "https://encodev.site/encodev-site/clases/";
+  "Clases de desarrollo web 1 a 1 o grupales, para personas y equipos, con práctica en proyectos reales. Consulta por WhatsApp.";
+const url = "https://encodev.site/clases/";
 const WHATSAPP_URL =
   "https://wa.me/51931130017?text=Hola%20Encodev%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20clases.";
 
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     title,
     description,
     locale: "es_PE",
-    images: ["/og-image.png"],
+    images: ["/og-encodev.png"],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og-image.png"],
+    images: ["/og-encodev.png"],
   },
 };
 

@@ -19,7 +19,7 @@ export default function Hero({ featured }: { featured?: ProyectoWP }) {
       >
         <div className="max-w-6xl mx-auto w-full">
           <p className="text-base font-bold text-brand-navy/80 mb-5">
-            Páginas web para negocios en Perú
+            Páginas web para negocios en Lima y todo el Perú
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[6rem] font-extrabold leading-[0.95] tracking-tighter mb-10">
             La página web de tu negocio,{" "}

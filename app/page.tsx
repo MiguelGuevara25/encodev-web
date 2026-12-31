@@ -5,12 +5,14 @@ import Faq from "@/src/components/Faq";
 import Footer from "@/src/components/Footer";
 import ContactForm from "@/src/components/ContactForm";
 import Hero from "@/src/components/Hero";
+import JsonLd from "@/src/components/JsonLd";
 import Navbar from "@/src/components/Navbar";
 import Pricing from "@/src/components/Pricing";
 import Projects from "@/src/components/Projects";
 import Services from "@/src/components/Services";
 // Testimonios ocultos hasta tener testimonios para publicar: descomentar aquí, abajo y en Navbar.
 // import Testimonials from "@/src/components/Testimonials";
+import { homeSchema } from "@/src/data/schema";
 import { getProjects } from "@/src/libs/wp";
 
 export default async function Home() {
@@ -21,6 +23,7 @@ export default async function Home() {
 
   return (
     <div className="bg-brand-white text-brand-navy font-display selection:bg-brand-orange/20">
+      <JsonLd data={homeSchema} />
       <Navbar />
       <Hero featured={featured} />
       <Projects />

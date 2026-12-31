@@ -8,10 +8,11 @@ const BASE_URL = "https://encodev.site";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
-  title: "Encodev — Desarrollo web profesional en Lima",
+  title: "Páginas web en Lima desde S/650 | Encodev",
   description:
     "Páginas web desde S/650, cartas digitales para restaurantes y proyectos a medida para negocios en Lima y todo el Perú.",
   keywords: [
+    "páginas web en Lima",
     "desarrollo web Lima",
     "páginas web Perú",
     "sistemas web a medida",
@@ -27,26 +28,26 @@ export const metadata: Metadata = {
     type: "website",
     url: BASE_URL,
     siteName: "Encodev",
-    title: "Encodev — Desarrollo web profesional en Lima",
+    title: "Páginas web en Lima desde S/650 | Encodev",
     description:
-      "Páginas web desde S/650, cartas digitales para restaurantes y proyectos a medida para negocios en Perú.",
+      "Páginas web desde S/650, cartas digitales para restaurantes y proyectos a medida para negocios en Lima y todo el Perú.",
     locale: "es_PE",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-encodev.png",
         width: 1200,
         height: 630,
-        alt: "Encodev — Desarrollo web en Lima",
+        alt: "Encodev: páginas web para tu negocio, desde S/650",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Encodev — Desarrollo web profesional en Lima",
+    title: "Páginas web en Lima desde S/650 | Encodev",
     description:
       "Páginas web, cartas digitales para restaurantes y proyectos a medida.",
-    images: ["/og-image.png"],
+    images: ["/og-encodev.png"],
   },
 
   robots: {
@@ -67,7 +68,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      lang="es-PE"
       data-scroll-behavior="smooth"
       className={`h-full antialiased`}
     >
