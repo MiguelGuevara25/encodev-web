@@ -1,9 +1,19 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import Logo from "../assets/img/logo_L.webp";
 
-export default function Footer() {
+const NAV_LINKS = [
+  { hash: "#inicio", label: "Inicio" },
+  { hash: "#proyectos", label: "Proyectos" },
+  { hash: "#servicios", label: "Servicios" },
+  { hash: "#precios", label: "Precios" },
+  { hash: "#contacto", label: "Contacto" },
+];
+const linkClass = "hover:text-brand-orange transition-colors";
+
+export default function Footer({ isHome = true }: { isHome?: boolean }) {
   const WHATSAPP_URL =
     "https://wa.me/51931130017?text=Hola%20Encodev%2C%20quiero%20un%20presupuesto%20para%20mi%20proyecto.";
 
@@ -32,45 +42,23 @@ export default function Footer() {
               Navegación
             </p>
             <ul className="space-y-2 text-white/70">
+              {NAV_LINKS.map(({ hash, label }) => (
+                <li key={hash}>
+                  {isHome ? (
+                    <a href={hash} className={linkClass}>
+                      {label}
+                    </a>
+                  ) : (
+                    <Link href={`/${hash}`} className={linkClass}>
+                      {label}
+                    </Link>
+                  )}
+                </li>
+              ))}
               <li>
-                <a
-                  href="#inicio"
-                  className="hover:text-brand-orange transition-colors"
-                >
-                  Inicio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#proyectos"
-                  className="hover:text-brand-orange transition-colors"
-                >
-                  Proyectos
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#servicios"
-                  className="hover:text-brand-orange transition-colors"
-                >
-                  Servicios
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#academia"
-                  className="hover:text-brand-orange transition-colors"
-                >
-                  Academia
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contacto"
-                  className="hover:text-brand-orange transition-colors"
-                >
-                  Contacto
-                </a>
+                <Link href="/clases" className={linkClass}>
+                  Clases
+                </Link>
               </li>
             </ul>
           </div>

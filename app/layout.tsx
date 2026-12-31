@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 
   title: "Encodev — Desarrollo web profesional en Lima",
   description:
-    "Creamos páginas web, sistemas a medida y ofrecemos formación en desarrollo web. Basados en Lima, Perú.",
+    "Creamos páginas web, cartas digitales para restaurantes y proyectos a medida. Basados en Lima, Perú.",
   keywords: [
     "desarrollo web Lima",
     "páginas web Perú",
     "sistemas web a medida",
-    "clases de programación Lima",
+    "carta digital para restaurantes",
   ],
   authors: [{ name: "Encodev", url: BASE_URL }],
 
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "Encodev",
     title: "Encodev — Desarrollo web profesional en Lima",
     description:
-      "Páginas web, sistemas a medida y formación en desarrollo web. Basados en Lima, Perú.",
+      "Páginas web, cartas digitales para restaurantes y proyectos a medida. Basados en Lima, Perú.",
     locale: "es_PE",
     images: [
       {
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Encodev — Desarrollo web profesional en Lima",
     description:
-      "Páginas web, sistemas a medida y formación en desarrollo web.",
+      "Páginas web, cartas digitales para restaurantes y proyectos a medida.",
     images: ["/og-image.png"],
   },
 

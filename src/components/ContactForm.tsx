@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { paymentNote } from "../data";
 
 // Clave pública de Web3Forms: indica a qué correo llegan los mensajes.
 // Se obtiene en https://web3forms.com y puede estar en el código del sitio.
@@ -56,7 +57,7 @@ const ContactForm = () => {
           from_name: "Formulario de encodev.site",
           name: data.name,
           email: data.email,
-          paquete: data.plan || "Aún no lo tengo claro",
+          servicio: data.plan || "Aún no lo tengo claro",
           message: data.message,
           botcheck: data.botcheck,
         }),
@@ -91,8 +92,11 @@ const ContactForm = () => {
             Cuéntanos tu <span className="text-brand-orange italic">idea</span>.
           </h2>
           <p className="text-brand-navy/60 leading-relaxed">
-            Respondemos en menos de 48 h con próximos pasos y un rango de
-            inversión claro. Sin humo, sin plantillas.
+            Respondemos en menos de 48 h con próximos pasos y un presupuesto
+            claro. Sin humo, sin plantillas.
+          </p>
+          <p className="mt-4 text-sm text-brand-navy/60 leading-relaxed">
+            {paymentNote}
           </p>
         </div>
 
@@ -105,19 +109,23 @@ const ContactForm = () => {
               htmlFor="plan"
               className="block font-mono text-[10px] uppercase tracking-[0.25em] text-brand-navy/60 mb-2"
             >
-              Paquete de interés
+              Servicio de interés
             </label>
 
             <select
+              id="plan"
               {...register("plan")}
               className="w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/15 focus:border-brand-navy outline-none transition-colors"
             >
               <option value="">Aún no lo tengo claro</option>
-              <option value="Desde">Desde · USD 600 – 1.500</option>
-              <option value="Recomendado">
-                Recomendado · USD 1.500 – 4.500
+              <option value="Landing page">Landing page · desde S/650</option>
+              <option value="Página web">Página web · desde S/1,000</option>
+              <option value="Carta digital">
+                Carta digital · S/29 al mes o S/290 al año
               </option>
-              <option value="Premium">Premium · USD 4.500 – 15.000+</option>
+              <option value="Proyecto a medida">
+                Proyecto a medida · a cotizar
+              </option>
             </select>
           </div>
 

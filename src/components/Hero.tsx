@@ -43,10 +43,10 @@ export default function Hero() {
                 Solicitar cotización
               </button>
               <a
-                href="#academia"
+                href="#precios"
                 className="px-8 py-4 border border-brand-navy/15 font-bold rounded-full hover:border-brand-navy transition-colors"
               >
-                Ver academia
+                Ver precios
               </a>
             </div>
           </div>

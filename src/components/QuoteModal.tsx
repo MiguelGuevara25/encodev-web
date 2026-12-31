@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { paymentNote } from "../data";
 
 type QuoteModalProps = {
   open: boolean;
@@ -154,9 +155,10 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                   <option value="" disabled>
                     Selecciona una opción
                   </option>
-                  <option value="Sistemas a medida">Sistemas a medida</option>
-                  <option value="Automatización & IA">Automatización & IA</option>
-                  <option value="Capacitación & Mentoría Tech">Capacitación & Mentoría Tech</option>
+                  <option value="Landing page">Landing page · desde S/650</option>
+                  <option value="Página web">Página web · desde S/1,000</option>
+                  <option value="Carta digital">Carta digital · S/29 al mes o S/290 al año</option>
+                  <option value="Proyecto a medida">Proyecto a medida · a cotizar</option>
                   <option value="Otro">Otro</option>
                 </select>
                 {errors.projectType && (
@@ -187,7 +189,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                 <textarea
                   {...register("description", { required: true })}
                   rows={5}
-                  placeholder="Ej. Necesito un sistema para controlar ventas, inventario y reportes. Quisiera automatizar X proceso..."
+                  placeholder="Ej. Necesito una página web para mi negocio, o un sistema para controlar ventas e inventario..."
                   className="w-full px-4 py-3 rounded-xl border border-brand-navy/10 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy placeholder:text-brand-navy/40 resize-none"
                 />
                 {errors.description && (
@@ -196,6 +198,9 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
               </div>
 
               <div className="flex flex-col gap-4 pt-2">
+                <p className="text-xs text-brand-navy/70 text-center">
+                  {paymentNote}
+                </p>
                 <p className="text-xs text-brand-navy/50 text-center">
                   Al enviar, se abrirá WhatsApp con la solicitud lista para enviar.
                 </p>

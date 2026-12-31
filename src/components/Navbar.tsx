@@ -18,10 +18,10 @@ export default function Navbar() {
           Servicios
         </a>
         <a
-          href="#academia"
+          href="#precios"
           className="hover:text-brand-orange transition-colors"
         >
-          Academia
+          Precios
         </a>
         <a href="#ia" className="hover:text-brand-orange transition-colors">
           IA
