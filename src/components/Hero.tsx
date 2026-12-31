@@ -26,13 +26,10 @@ export default function Hero() {
           </h1>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
             <div>
-              <p className="text-xl md:text-2xl text-brand-navy/70 max-w-lg leading-relaxed mb-4">
+              <p className="text-xl md:text-2xl text-brand-navy/70 max-w-lg leading-relaxed">
                 Creamos landing pages y páginas web, cartas digitales para
                 restaurantes y proyectos a medida según lo que tu negocio
                 necesita.
-              </p>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-navy/40">
-                CÓDIGO QUE ENSEÑA
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
