@@ -28,14 +28,16 @@ export default function Navbar() {
           IA
         </a>
         */}
+        {/* Testimonios ocultos por ahora
         <a
           href="#testimonios"
           className="hover:text-brand-orange transition-colors"
         >
           Testimonios
         </a>
+        */}
         <a href="#faq" className="hover:text-brand-orange transition-colors">
-          FAQ
+          Preguntas
         </a>
         <a
           href="#contacto"

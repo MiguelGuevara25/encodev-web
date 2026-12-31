@@ -2,17 +2,17 @@ export const services = [
   {
     title: "Páginas web",
     description:
-      "Landing pages de una sola página y páginas web de hasta 5 páginas con menú, adaptadas a celulares, tablets y computadoras. Puedes sumar un panel para editar textos y fotos.",
+      "Tus clientes ven qué ofreces y cómo escribirte, desde el celular o la computadora. Puede ser una landing page, que es una web de una sola página, o una web de hasta 5 páginas con menú. Si quieres cambiar tus textos y fotos, se le agrega un panel.",
   },
   {
     title: "Carta digital",
     description:
-      "La carta de tu restaurante en versión digital, con panel incluido. S/29 al mes o S/290 al año, más S/99 de activación.",
+      "Tus clientes escanean un código QR y ven la carta de tu restaurante en su celular. También puedes compartirla con un enlace. Incluye panel.",
   },
   {
     title: "Proyectos a medida",
     description:
-      "Tiendas virtuales, sistemas web y automatizaciones. Cuéntanos qué necesitas y te preparamos una cotización.",
+      "Tiendas virtuales, sistemas web y automatizaciones. Cuéntame cómo trabajas hoy y qué quieres resolver, y te preparo una cotización.",
   },
 ];
 
@@ -61,14 +61,14 @@ export const plans: Plan[] = [
     name: "Proyecto a medida",
     from: false,
     price: "A cotizar",
-    scope: "Para lo que no entra en una landing page o una página web.",
+    scope: "Se cotiza según lo que necesites.",
     includes: ["Tiendas virtuales", "Sistemas web", "Automatizaciones"],
     cta: "Cuéntame qué necesitas",
   },
 ];
 
 export const pricingNote =
-  "Se paga 50% al empezar y 50% al aprobar. El plazo corre desde que recibimos tus textos y fotos. El dominio, el hosting y el mantenimiento no están incluidos. El panel puede sumar días a la entrega.";
+  "Se paga 50% al empezar y 50% al aprobar. El plazo corre desde que recibo tus textos y fotos. El dominio, el hosting y el mantenimiento no están incluidos. El panel puede sumar días a la entrega.";
 
 export const digitalMenu = {
   name: "Carta digital",
@@ -84,22 +84,22 @@ export const paymentNote =
 
 export const faqs = [
   {
-    q: "¿Cómo se calcula el presupuesto de mi proyecto?",
-    a: "Depende de lo que necesites. Estos son los precios de referencia:",
+    q: "¿Cuánto cuesta?",
+    a: "Depende de lo que necesites:",
     list: [
-      "Landing page: desde S/650. Panel para editar textos y fotos, opcional: + S/150.",
-      "Página web de hasta 5 páginas: desde S/1,000. Panel para editar textos y fotos, opcional: + S/200.",
+      "Landing page: desde S/650. El panel para editar textos y fotos es opcional y suma S/150.",
+      "Página web de hasta 5 páginas: desde S/1,000. El panel es opcional y suma S/200.",
       "Carta digital para restaurantes: S/29 al mes o S/290 al año, más S/99 de activación. Incluye panel.",
       "Tiendas virtuales, sistemas web y automatizaciones: se cotizan según lo que necesites.",
     ],
   },
   {
-    q: "¿Cómo se paga? ¿Piden adelanto?",
-    a: "En landing pages, páginas web y proyectos a medida se paga 50% al empezar y 50% al aprobar. La carta digital se paga al mes o al año, más la activación. El pago se hace por transferencia o con billeteras digitales como Yape o Plin.",
+    q: "¿Cómo se paga?",
+    a: "En landing pages, páginas web y proyectos a medida se paga 50% al empezar y 50% al aprobar. La carta digital se paga al mes o al año, más la activación. Puedes pagar por transferencia, Yape o Plin.",
   },
   {
-    q: "¿Cuánto demora hacer mi web o sistema?",
-    a: "El plazo corre desde que recibimos tus textos y fotos. El panel puede sumar días a la entrega. Como referencia:",
+    q: "¿Cuánto demora?",
+    a: "Los días se cuentan desde que recibo tus textos y fotos. Si agregas el panel, puede demorar un poco más.",
     list: [
       "Landing page: de 5 a 7 días útiles.",
       "Página web: de 7 a 12 días útiles.",
@@ -108,17 +108,17 @@ export const faqs = [
   },
   {
     q: "¿El dominio y el hosting están incluidos?",
-    a: "No. En landing pages, páginas web y proyectos a medida, el dominio, el hosting y el mantenimiento no están incluidos. Para la carta digital no necesitas contratar dominio ni hosting.",
+    a: "No. El dominio es la dirección de tu web y el hosting es el servicio que la mantiene en internet. En landing pages, páginas web y proyectos a medida se pagan aparte. Para la carta digital no necesitas contratar ninguno de los dos.",
   },
   {
-    q: "¿Ofrecen soporte o mantenimiento?",
-    a: "Las landing pages y páginas web incluyen 2 rondas de cambios y 1 semana de soporte. En ese tiempo corregimos cualquier error sin costo. En proyectos a medida, el plazo y el soporte se definen en la cotización, según lo que necesites. El mantenimiento no está incluido: después, los cambios se cotizan según lo que pidas. Cambiar colores cuesta poco, y agregar una sección o una función nueva cuesta más.",
+    q: "¿Qué pasa después de la entrega?",
+    a: "Las landing pages y páginas web tienen 1 semana de soporte, y en ese tiempo corrijo cualquier error sin costo. Las 2 rondas de cambios también están incluidas. El mantenimiento va aparte: los cambios que pidas después se cotizan. Cambiar un color cuesta poco; agregar una sección o una función cuesta más. En proyectos a medida, el plazo y el soporte se definen en la cotización, según lo que necesites.",
   },
 ];
 
 export const TRUST_METRICS = [
-  { value: "48 h", label: "Respuesta con presupuesto" },
-  { value: "100%", label: "Remoto · LatAm y España" },
-  { value: "50/50", label: "Al empezar y al aprobar" },
-  { value: "1 a 1", label: "Trato directo" },
+  { value: "48 h", label: "Máximo para enviarte un presupuesto" },
+  { value: "100%", label: "Remoto, desde Lima" },
+  { value: "50/50", label: "Mitad al empezar, mitad al aprobar" },
+  { value: "1 a 1", label: "Hablas directo conmigo" },
 ] as const;

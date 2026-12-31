@@ -21,14 +21,15 @@ export default function CTA() {
       <div className="max-w-6xl mx-auto">
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-sky mb-6 flex items-center gap-3">
           <span className="w-12 h-px bg-brand-sky" />
-          Siguiente paso
+          Contacto
         </p>
         <h2 className="text-5xl md:text-8xl font-extrabold tracking-tighter mb-10 leading-[0.9]">
-          Construyamos algo{" "}
-          <span className="text-brand-orange italic">memorable</span>.
+          Escríbeme{" "}
+          <span className="text-brand-orange italic">por WhatsApp</span>
         </h2>
         <p className="text-lg md:text-xl text-brand-navy/60 max-w-2xl mb-12 leading-relaxed">
-          Cuéntanos tu idea y te enviamos un presupuesto claro en menos de 48 h.
+          Dime qué negocio tienes y qué necesitas. Te envío un presupuesto en
+          menos de 48 h.
         </p>
 
         <div className="flex justify-center">

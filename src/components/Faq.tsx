@@ -17,8 +17,8 @@ const Faq = () => {
           Preguntas frecuentes
         </p>
         <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-16 max-w-3xl">
-          Resolvemos tus <span className="text-brand-orange italic">dudas</span>
-          .
+          Lo que conviene saber{" "}
+          <span className="text-brand-orange italic">antes de empezar</span>
         </h2>
         <ul className="divide-y divide-brand-navy/10 border-y border-brand-navy/10">
           {faqs.map((f, i) => {

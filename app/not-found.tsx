@@ -9,14 +9,14 @@ export default function NotFound() {
           Página no encontrada
         </h2>
         <p className="mt-2 text-sm text-brand-navy">
-          La página que estás buscando no existe o se ha trasladado.
+          Esta página no existe o cambió de dirección.
         </p>
         <div className="mt-6">
           <Link
             href="/"
             className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-medium text-brand-white transition-colors hover:bg-brand-navy/90"
           >
-            Go home
+            Volver al inicio
           </Link>
         </div>
       </div>

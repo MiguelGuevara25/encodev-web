@@ -89,11 +89,13 @@ const ContactForm = () => {
             Formulario
           </p>
           <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter leading-[0.95] mb-6">
-            Cuéntanos tu <span className="text-brand-orange italic">idea</span>.
+            Cuéntame qué{" "}
+            <span className="text-brand-orange italic">necesitas</span>
           </h2>
           <p className="text-brand-navy/60 leading-relaxed">
-            Respondemos en menos de 48 h con próximos pasos y un presupuesto
-            claro. Sin humo, sin plantillas.
+            Te respondo en menos de 48 h con un presupuesto y los siguientes
+            pasos. Si todavía no sabes qué servicio elegir, dímelo en el
+            mensaje.
           </p>
           <p className="mt-4 text-sm text-brand-navy/60 leading-relaxed">
             {paymentNote}
@@ -212,12 +214,12 @@ const ContactForm = () => {
           <div role="status">
             {status === "success" && (
               <p className="font-bold text-brand-navy">
-                Mensaje enviado. Te responderemos en menos de 48 h.
+                Mensaje enviado. Te respondo en menos de 48 h.
               </p>
             )}
             {status === "error" && (
               <p className="font-bold text-red-700">
-                No pudimos confirmar el envío de tu mensaje. Inténtalo de nuevo
+                No se pudo confirmar el envío de tu mensaje. Inténtalo de nuevo
                 o{" "}
                 <a
                   href={WHATSAPP_URL}
@@ -225,7 +227,7 @@ const ContactForm = () => {
                   rel="noopener noreferrer"
                   className="underline"
                 >
-                  escríbenos por WhatsApp
+                  escríbeme por WhatsApp
                 </a>
                 .
               </p>

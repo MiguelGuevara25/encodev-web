@@ -84,10 +84,10 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
               Solicitar cotización
             </p>
             <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-navy">
-              Cuéntanos tu proyecto
+              Cuéntame tu proyecto
             </h3>
             <p className="mt-2 text-sm sm:text-base text-brand-navy/60 max-w-md">
-              Con estos datos te hacemos una primera evaluación y te respondemos en menos de 48 horas.
+              Con estos datos te preparo un presupuesto. Te respondo en menos de 48 horas.
             </p>
           </div>
           <button
@@ -184,7 +184,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
 
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/70">
-                  ¿Qué necesitas? Cuéntanos el problema a resolver
+                  ¿Qué necesitas?
                 </label>
                 <textarea
                   {...register("description", { required: true })}
@@ -202,13 +202,13 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                   {paymentNote}
                 </p>
                 <p className="text-xs text-brand-navy/50 text-center">
-                  Al enviar, se abrirá WhatsApp con la solicitud lista para enviar.
+                  Se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que enviarlo.
                 </p>
                 <button
                   type="submit"
                   className="w-full px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange transition-colors duration-300 text-center"
                 >
-                  Enviar por WhatsApp
+                  Continuar en WhatsApp
                 </button>
               </div>
             </form>
@@ -233,10 +233,10 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                   </svg>
                 </div>
                 <h4 className="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-navy">
-                  ¡Solicitud enviada!
+                  Envía el mensaje en WhatsApp
                 </h4>
                 <p className="mt-2 text-brand-navy/60 max-w-md mx-auto">
-                  Ya se abrió WhatsApp con tu solicitud lista. Te responderemos en menos de 48 horas con un presupuesto claro.
+                  Tu solicitud ya está escrita ahí. Cuando la envíes, te respondo en menos de 48 horas con un presupuesto.
                 </p>
               </div>
               <div className="flex flex-col gap-3">
@@ -253,7 +253,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                   }}
                   className="w-full px-8 py-4 border border-brand-navy/15 font-bold rounded-full hover:border-brand-navy transition-colors text-brand-navy"
                 >
-                  Enviar otra solicitud
+                  Escribir otra solicitud
                 </button>
               </div>
             </div>

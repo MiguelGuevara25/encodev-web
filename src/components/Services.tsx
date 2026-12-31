@@ -9,7 +9,7 @@ export default function Services() {
           Servicios
         </p>
         <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-20 max-w-3xl">
-          Soluciones tecnológicas <span className="text-brand-orange">a medida</span> para empresas.
+          Qué puedo hacer <span className="text-brand-orange">por tu negocio</span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
           {services.map((s, i) => (

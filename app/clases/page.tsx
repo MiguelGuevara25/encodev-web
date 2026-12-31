@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/src/components/Footer";
 
-const title = "Clases y mentoría tech — Encodev";
+const title = "Clases y mentoría en desarrollo web — Encodev";
 const description =
   "Clases 1 a 1 o grupales para personas y equipos, orientadas a proyectos reales.";
 const url = "https://encodev.site/encodev-site/clases/";
@@ -55,13 +55,13 @@ export default function Clases() {
             Próximamente plataforma
           </span>
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-10 max-w-3xl">
-            Capacitación &amp;{" "}
-            <span className="text-brand-orange">Mentoría Tech</span>
+            Clases y mentoría en{" "}
+            <span className="text-brand-orange">desarrollo web</span>
           </h1>
           <p className="text-lg md:text-xl text-brand-navy/70 leading-relaxed max-w-2xl mb-12">
-            Formamos a personas y equipos con clases 1 a 1 o grupales,
-            orientadas a proyectos reales. Pronto lanzaremos nuestra plataforma
-            con videos, ejercicios y seguimiento de avance.
+            Doy clases 1 a 1 o grupales a personas y equipos, y practicamos con
+            proyectos reales. Pronto lanzaré una plataforma con videos,
+            ejercicios y seguimiento de tu avance.
           </p>
           <a
             href={WHATSAPP_URL}

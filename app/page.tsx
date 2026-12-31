@@ -9,7 +9,8 @@ import Navbar from "@/src/components/Navbar";
 import Pricing from "@/src/components/Pricing";
 import Projects from "@/src/components/Projects";
 import Services from "@/src/components/Services";
-import Testimonials from "@/src/components/Testimonials";
+// Testimonios ocultos hasta tener testimonios para publicar: descomentar aquí, abajo y en Navbar.
+// import Testimonials from "@/src/components/Testimonials";
 
 export default function Home() {
   return (
@@ -19,7 +20,7 @@ export default function Home() {
       <Projects />
       <Services />
       <Pricing />
-      <Testimonials />
+      {/* <Testimonials /> */}
       {/* <AiLab /> */}
       <Faq />
       <ContactForm />

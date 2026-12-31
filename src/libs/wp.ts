@@ -1,5 +1,5 @@
 import axios from "axios";
-import { TestimonialWP } from "../interface";
+import { ProyectoWP } from "../interface";
 
 const WP_GRAPHQL_URL = "https://admin.encodev.site/graphql";
 
@@ -48,7 +48,10 @@ export const getProjects = async () => {
   `;
 
   const { proyectos } = await fetchWP(query);
-  return proyectos?.nodes ?? [];
+  const nodes: ProyectoWP[] = proyectos?.nodes ?? [];
+
+  // "Finanzas" ya no se muestra, aunque siga publicado en WordPress.
+  return nodes.filter((p) => p.camposProyecto.nombreCliente !== "Finanzas");
 };
 
 export const getTestimonials = async () => {
@@ -78,10 +81,5 @@ export const getTestimonials = async () => {
   `;
 
   const { testimonios } = await fetchWP(query);
-  const nodes: TestimonialWP[] = testimonios?.nodes ?? [];
-
-  // Testimonio de ejemplo que sigue en WordPress: no es real, no mostrarlo.
-  return nodes.filter(
-    (t) => t.camposTestimonios.resultadoClave !== "3x más prospectos",
-  );
+  return testimonios?.nodes ?? [];
 };

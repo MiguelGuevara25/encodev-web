@@ -34,7 +34,7 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
               <Image src={Logo} alt="Logo Encodev" width={160} height={160} />
             </div>
             <p className="text-white/50 mt-4 max-w-sm leading-relaxed">
-              Consultora de Tecnología. Creamos páginas web, cartas digitales para restaurantes y proyectos a medida.
+              Páginas web, cartas digitales para restaurantes y proyectos a medida.
             </p>
           </div>
           <div>
@@ -93,7 +93,7 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pt-8 border-t border-white/10 text-xs font-mono text-white/40">
           <p>© 2026 Encodev. Todos los derechos reservados.</p>
           <p className="uppercase tracking-[0.25em]">
-            Hecho con código, de forma profesional.
+            Lima, Perú
           </p>
         </div>
       </div>

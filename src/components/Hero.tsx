@@ -16,20 +16,18 @@ export default function Hero() {
         <div className="max-w-6xl mx-auto w-full">
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-sky mb-6 flex items-center gap-3">
             <span className="w-12 h-px bg-brand-sky" />
-            Consultora de Tecnología · Soluciones a medida para empresas
+            Páginas web para negocios en Perú
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[6.5rem] font-extrabold leading-[0.95] tracking-tighter mb-10">
-            Páginas web, cartas digitales{" "}
-            <span className="text-brand-orange">
-              y proyectos a medida para tu negocio
-            </span>
+            La página web de tu negocio,{" "}
+            <span className="text-brand-orange">desde S/650</span>
           </h1>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
             <div>
               <p className="text-xl md:text-2xl text-brand-navy/70 max-w-lg leading-relaxed">
-                Creamos landing pages y páginas web, cartas digitales para
-                restaurantes y proyectos a medida según lo que tu negocio
-                necesita.
+                También hago cartas digitales para restaurantes, tiendas
+                virtuales y sistemas a medida. Trabajo solo desde 2024, así que
+                hablas directamente con quien hace tu proyecto.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
