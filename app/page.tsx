@@ -11,12 +11,18 @@ import Projects from "@/src/components/Projects";
 import Services from "@/src/components/Services";
 // Testimonios ocultos hasta tener testimonios para publicar: descomentar aquí, abajo y en Navbar.
 // import Testimonials from "@/src/components/Testimonials";
+import { getProjects } from "@/src/libs/wp";
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getProjects();
+  const featured =
+    projects.find((p) => p.camposProyecto.nombreCliente === "HCT Solar") ??
+    projects[0];
+
   return (
     <div className="bg-brand-white text-brand-navy font-display selection:bg-brand-orange/20">
       <Navbar />
-      <Hero />
+      <Hero featured={featured} />
       <Projects />
       <Services />
       <Pricing />

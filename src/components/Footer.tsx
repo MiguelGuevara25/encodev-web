@@ -11,7 +11,8 @@ const NAV_LINKS = [
   { hash: "#precios", label: "Precios" },
   { hash: "#contacto", label: "Contacto" },
 ];
-const linkClass = "hover:text-brand-orange transition-colors";
+const linkClass =
+  "inline-block py-1.5 hover:text-brand-orange transition-colors";
 
 export default function Footer({ isHome = true }: { isHome?: boolean }) {
   const WHATSAPP_URL =
@@ -26,22 +27,22 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
   }
 
   return (
-    <footer className="bg-brand-navy text-white px-6 md:px-10 pt-20 pb-10">
+    <footer className="bg-brand-navy text-white px-6 md:px-10 pt-16 pb-10">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
           <div className="col-span-2">
             <div>
               <Image src={Logo} alt="Logo Encodev" width={160} height={160} />
             </div>
-            <p className="text-white/50 mt-4 max-w-sm leading-relaxed">
+            <p className="text-white/80 mt-4 max-w-sm leading-relaxed">
               Páginas web, cartas digitales para restaurantes y proyectos a medida.
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-orange mb-4">
+            <p className="font-bold text-white mb-3">
               Navegación
             </p>
-            <ul className="space-y-2 text-white/70">
+            <ul className="text-white/80">
               {NAV_LINKS.map(({ hash, label }) => (
                 <li key={hash}>
                   {isHome ? (
@@ -63,14 +64,14 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
             </ul>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-orange mb-4">
+            <p className="font-bold text-white mb-3">
               Contacto
             </p>
-            <ul className="space-y-2 text-white/70 font-mono text-sm">
+            <ul className="text-white/80">
               <li>
                 <a
                   href="mailto:encode_dev@hotmail.com"
-                  className="hover:text-brand-orange transition-colors"
+                  className={linkClass}
                 >
                   Correo
                 </a>
@@ -81,7 +82,7 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackCta("whatsapp", "nav")}
-                  className="hover:text-brand-orange transition-colors"
+                  className={linkClass}
                 >
                   WhatsApp
                 </a>
@@ -90,9 +91,9 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pt-8 border-t border-white/10 text-xs font-mono text-white/40">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pt-8 border-t border-white/15 text-sm text-white/75">
           <p>© 2026 Encodev. Todos los derechos reservados.</p>
-          <p className="uppercase tracking-[0.25em]">
+          <p>
             Lima, Perú
           </p>
         </div>

@@ -5,6 +5,7 @@ interface Projects {
   imagenPrincipal: {
     node: {
       sourceUrl: string;
+      mediumUrl: string | null;
       altText: string;
     };
   };

@@ -4,14 +4,10 @@ const Pricing = () => {
   return (
     <section
       id="precios"
-      className="px-6 md:px-10 py-32 bg-brand-navy text-white scroll-mt-24"
+      className="px-6 md:px-10 py-20 md:py-28 bg-brand-navy text-white scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-3xl mb-16">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-orange mb-6 flex items-center gap-3">
-            <span className="w-12 h-px bg-brand-orange" />
-            Precios
-          </p>
+        <div className="max-w-3xl mb-14">
           <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter leading-[0.95]">
             Precios <span className="text-brand-orange italic">claros</span>{" "}
             desde el inicio.
@@ -24,12 +20,12 @@ const Pricing = () => {
               key={p.name}
               className={`relative flex flex-col rounded-3xl p-8 border transition-colors ${
                 p.featured
-                  ? "bg-brand-orange text-brand-navy border-brand-orange md:-translate-y-4"
+                  ? "bg-brand-orange text-brand-ink border-brand-orange md:-translate-y-4"
                   : "bg-white/5 border-white/10 hover:border-white/30"
               }`}
             >
               {p.featured && (
-                <span className="absolute -top-3 left-8 text-[10px] font-bold uppercase tracking-[0.25em] bg-brand-navy text-brand-orange px-3 py-1.5 rounded-full">
+                <span className="absolute -top-3 left-8 text-xs font-bold bg-brand-ink text-white px-3 py-1.5 rounded-full">
                   Destacada
                 </span>
               )}
@@ -38,14 +34,14 @@ const Pricing = () => {
               </h3>
               <p className="mb-6 text-3xl font-extrabold tracking-tight">
                 {p.from && (
-                  <span className="block font-mono text-[10px] font-normal uppercase tracking-[0.25em] opacity-70 mb-2">
+                  <span className="block text-sm font-normal tracking-normal mb-1">
                     Desde
                   </span>
                 )}
                 {p.price}
               </p>
               <p
-                className={`text-sm leading-relaxed mb-6 ${p.featured ? "text-brand-navy" : "text-white/70"}`}
+                className={`text-sm leading-relaxed mb-6 ${p.featured ? "text-brand-ink" : "text-white/80"}`}
               >
                 {p.scope}
               </p>
@@ -56,8 +52,8 @@ const Pricing = () => {
                       aria-hidden
                       className={`mt-1 w-4 h-4 shrink-0 rounded-full flex items-center justify-center text-[10px] font-bold ${
                         p.featured
-                          ? "bg-brand-navy text-brand-orange"
-                          : "bg-brand-orange/20 text-brand-orange"
+                          ? "bg-brand-ink text-white"
+                          : "bg-brand-orange text-brand-ink"
                       }`}
                     >
                       ✓
@@ -69,7 +65,7 @@ const Pricing = () => {
               {p.optional && (
                 <p
                   className={`text-sm leading-relaxed mb-8 pt-6 border-t ${
-                    p.featured ? "border-brand-navy/20" : "border-white/10"
+                    p.featured ? "border-brand-ink/30" : "border-white/10"
                   }`}
                 >
                   <span className="font-bold">Opcional:</span> {p.optional}
@@ -79,8 +75,8 @@ const Pricing = () => {
                 href="#formulario"
                 className={`mt-auto w-full text-center px-5 py-3 rounded-full font-bold transition-colors ${
                   p.featured
-                    ? "bg-brand-navy text-white hover:bg-brand-navy/80"
-                    : "bg-brand-orange text-brand-navy hover:bg-white"
+                    ? "bg-brand-ink text-white hover:bg-brand-navy"
+                    : "bg-brand-orange text-brand-ink hover:bg-white"
                 }`}
               >
                 {p.cta}
@@ -89,35 +85,32 @@ const Pricing = () => {
           ))}
         </div>
 
-        <p className="mt-10 text-sm text-white/70 leading-relaxed max-w-3xl mx-auto text-center">
+        <p className="mt-10 text-sm text-white/80 leading-relaxed max-w-3xl">
           {pricingNote}
         </p>
 
-        <article className="mt-20 rounded-3xl p-8 md:p-10 border border-white/10 bg-white/5 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <article className="mt-14 rounded-3xl p-8 md:p-10 border border-white/10 bg-white/5 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-orange mb-3">
-              Para restaurantes
-            </p>
             <h3 className="text-3xl font-extrabold tracking-tighter mb-3">
-              {digitalMenu.name}
+              {digitalMenu.name} para restaurantes
             </h3>
-            <p className="text-sm text-white/70 leading-relaxed max-w-xs">
+            <p className="text-sm text-white/80 leading-relaxed max-w-md">
               Incluye panel. {digitalMenu.details}
             </p>
           </div>
           <div>
             <p className="text-2xl font-extrabold tracking-tight">
               {digitalMenu.monthly}{" "}
-              <span className="text-base font-normal text-white/60">o</span>{" "}
+              <span className="text-base font-normal text-white/80">o</span>{" "}
               {digitalMenu.yearly}
             </p>
-            <p className="mt-2 text-sm text-white/70">
+            <p className="mt-2 text-sm text-white/80">
               Más {digitalMenu.activation} de activación.
             </p>
           </div>
           <a
             href="#formulario"
-            className="shrink-0 text-center px-8 py-3 rounded-full font-bold bg-brand-orange text-brand-navy hover:bg-white transition-colors"
+            className="shrink-0 text-center px-8 py-3 rounded-full font-bold bg-brand-orange text-brand-ink hover:bg-white transition-colors"
           >
             Pedir mi carta digital
           </a>

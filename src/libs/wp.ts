@@ -1,3 +1,4 @@
+import { cache } from "react";
 import axios from "axios";
 import { ProyectoWP } from "../interface";
 
@@ -23,7 +24,8 @@ async function fetchWP(query: string) {
   }
 }
 
-export const getProjects = async () => {
+// cache: la portada y la lista comparten una sola consulta a WordPress
+export const getProjects = cache(async () => {
   const query = `
     query GetProyectos {
       proyectos {
@@ -36,6 +38,7 @@ export const getProjects = async () => {
             imagenPrincipal {
               node {
                 sourceUrl
+                mediumUrl: sourceUrl(size: MEDIUM_LARGE)
                 altText
               }
             }
@@ -52,7 +55,7 @@ export const getProjects = async () => {
 
   // "Finanzas" ya no se muestra, aunque siga publicado en WordPress.
   return nodes.filter((p) => p.camposProyecto.nombreCliente !== "Finanzas");
-};
+});
 
 export const getTestimonials = async () => {
   const query = `

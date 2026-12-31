@@ -40,25 +40,20 @@ export default function Clases() {
         </span>
         <Link
           href="/"
-          className="text-[10px] font-bold uppercase tracking-[0.2em] hover:text-brand-orange transition-colors"
+          className="py-3 text-sm font-bold hover:text-brand-sky transition-colors"
         >
           ← Volver al inicio
         </Link>
       </header>
       <main className="flex-1 px-6 md:px-10 py-24">
         <div className="max-w-6xl mx-auto">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-sky mb-6 flex items-center gap-3">
-            <span className="w-12 h-px bg-brand-sky" />
-            Clases
-          </p>
-          <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] bg-brand-orange/10 text-brand-orange px-3 py-1.5 rounded-full mb-6">
+          <span className="inline-block text-sm font-bold bg-brand-orange text-brand-ink px-3 py-1.5 rounded-full mb-6">
             Próximamente plataforma
           </span>
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-10 max-w-3xl">
-            Clases y mentoría en{" "}
-            <span className="text-brand-orange">desarrollo web</span>
+            Clases y mentoría en desarrollo web
           </h1>
-          <p className="text-lg md:text-xl text-brand-navy/70 leading-relaxed max-w-2xl mb-12">
+          <p className="text-lg md:text-xl text-brand-navy/80 leading-relaxed max-w-2xl mb-12">
             Clases 1 a 1 o grupales para personas y equipos, con práctica en
             proyectos reales. Pronto habrá una plataforma con videos, ejercicios
             y seguimiento de tu avance.
@@ -67,7 +62,7 @@ export default function Clases() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange transition-colors duration-300"
+            className="inline-block px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange hover:text-brand-ink transition-colors duration-300"
           >
             Consultar por WhatsApp
           </a>

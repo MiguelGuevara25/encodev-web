@@ -1,81 +1,71 @@
 import Image from "next/image";
 import { getProjects } from "../libs/wp";
-import { ProyectoWP } from "../interface";
+import ProjectsCarousel from "./ProjectsCarousel";
 
 export default async function Projects() {
-  const projects: ProyectoWP[] = await getProjects();
+  const projects = await getProjects();
 
   return (
-    <section id="proyectos" className="py-32 bg-brand-navy">
-      <div className="max-w-7xl mx-auto px-6 md:px-10">
-        <div className="flex flex-col md:flex-row justify-between md:items-end mb-16">
-          <h2 className="text-5xl md:text-7xl font-extrabold text-white tracking-tighter italic">
-            Proyectos
+    <section id="proyectos" className="py-20 md:py-28 bg-brand-navy">
+      <ProjectsCarousel
+        heading={
+          <h2 className="text-4xl md:text-6xl font-extrabold text-white tracking-tighter">
+            Trabajos realizados
           </h2>
-          <p className="font-mono text-brand-sky text-sm pb-2">
-            [Trabajos realizados]
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-8 px-6 md:px-10 scroll-smooth"
-        style={{ scrollbarWidth: "none" }}
+        }
       >
         {projects.map((p) => {
           const {
-            imagenPrincipal: {
-              node: { sourceUrl, altText },
-            },
+            imagenPrincipal: { node },
             nombreCliente,
             tipoProyecto,
             descripcionCorta,
             fechaEntrega,
+            urlProyecto,
           } = p.camposProyecto;
 
           return (
-            <article
+            <li
               key={p.id}
-              className="group snap-start shrink-0 w-[85%] sm:w-[70%] md:w-[55%] lg:w-[42%]"
+              className="group relative snap-start shrink-0 w-[85%] sm:w-[70%] md:w-[55%] lg:w-[42%] max-w-xl"
             >
-              <div className="overflow-hidden rounded-2xl mb-6 bg-brand-navy/40">
+              <div className="overflow-hidden rounded-2xl mb-6 bg-white/10">
                 <Image
-                  src={sourceUrl}
-                  alt={`${altText}`}
-                  width={1600}
-                  height={1000}
+                  src={node.mediumUrl ?? node.sourceUrl}
+                  alt={`${node.altText}`}
+                  width={768}
+                  height={480}
                   loading="lazy"
-                  className="w-full aspect-16/10 object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                  className="w-full aspect-16/10 object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                 />
               </div>
-
-              <div className="flex justify-between items-start gap-6">
-                <div>
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    {nombreCliente}
-                  </h3>
-                  <p className="text-brand-sky font-mono text-xs uppercase tracking-widest mb-3">
-                    {tipoProyecto[0]}
-                  </p>
-                  <p className="text-white/60 leading-relaxed max-w-md">
-                    {descripcionCorta}
-                  </p>
-                </div>
-                <span className="text-brand-orange font-bold font-mono shrink-0">
-                  {fechaEntrega?.substring(0, 4)}
-                </span>
-              </div>
-            </article>
+              <h3 className="text-2xl font-bold text-white mb-1">
+                {nombreCliente}
+              </h3>
+              <p className="text-white/75 text-sm mb-3">
+                {tipoProyecto[0]}, {fechaEntrega?.substring(0, 4)}
+              </p>
+              <p className="text-white/75 leading-relaxed max-w-md mb-4">
+                {descripcionCorta}
+              </p>
+              {urlProyecto && (
+                <a
+                  href={urlProyecto}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block py-2 font-bold text-white underline decoration-brand-orange decoration-2 underline-offset-4 after:absolute after:inset-0"
+                >
+                  Ver página
+                  <span className="sr-only">
+                    {" "}
+                    de {nombreCliente} (se abre en otra pestaña)
+                  </span>
+                </a>
+              )}
+            </li>
           );
         })}
-        <div className="shrink-0 w-6 md:w-10" aria-hidden />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 md:px-10 mt-6 flex items-center gap-3 text-brand-sky/60 font-mono text-xs uppercase tracking-[0.25em]">
-        <span>Desliza</span>
-        <span className="flex-1 h-px bg-brand-sky/20" />
-        <span>→</span>
-      </div>
+      </ProjectsCarousel>
     </section>
   );
 }

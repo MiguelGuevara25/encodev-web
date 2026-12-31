@@ -80,23 +80,18 @@ const ContactForm = () => {
   return (
     <section
       id="formulario"
-      className="px-6 md:px-10 py-32 bg-brand-white border-t border-brand-navy/10 scroll-mt-24"
+      className="px-6 md:px-10 py-20 md:py-28 bg-brand-white border-t border-brand-navy/10 scroll-mt-24"
     >
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
         <div className="md:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-sky mb-6 flex items-center gap-3">
-            <span className="w-12 h-px bg-brand-sky" />
-            Formulario
-          </p>
           <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter leading-[0.95] mb-6">
-            ¿Qué necesita{" "}
-            <span className="text-brand-orange italic">tu negocio</span>?
+            ¿Qué necesita tu negocio?
           </h2>
-          <p className="text-brand-navy/60 leading-relaxed">
+          <p className="text-brand-navy/80 leading-relaxed">
             Recibe un presupuesto y los siguientes pasos en menos de 48 h. Si
             todavía no sabes qué servicio elegir, escríbelo en el mensaje.
           </p>
-          <p className="mt-4 text-sm text-brand-navy/60 leading-relaxed">
+          <p className="mt-4 text-sm text-brand-navy/80 leading-relaxed">
             {paymentNote}
           </p>
         </div>
@@ -108,7 +103,7 @@ const ContactForm = () => {
           <div>
             <label
               htmlFor="plan"
-              className="block font-mono text-[10px] uppercase tracking-[0.25em] text-brand-navy/60 mb-2"
+              className="block text-sm font-bold text-brand-navy mb-2"
             >
               Servicio de interés
             </label>
@@ -116,7 +111,7 @@ const ContactForm = () => {
             <select
               id="plan"
               {...register("plan")}
-              className="w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/15 focus:border-brand-navy outline-none transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/50 focus:border-brand-navy outline-none transition-colors"
             >
               <option value="">Aún no lo tengo claro</option>
               <option value="Landing page">Landing page · desde S/650</option>
@@ -133,16 +128,18 @@ const ContactForm = () => {
           <div>
             <label
               htmlFor="name"
-              className="block font-mono text-[10px] uppercase tracking-[0.25em] text-brand-navy/60 mb-2"
+              className="block text-sm font-bold text-brand-navy mb-2"
             >
               Nombre
             </label>
             <input
+              id="name"
+              aria-invalid={!!errors.name}
               {...register("name", { required: true })}
-              className={`w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/15 focus:border-brand-navy outline-none transition-colors`}
+              className={`w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/50 focus:border-brand-navy outline-none transition-colors`}
             />
             {errors.name && (
-              <p className="text-xs text-brand-orange">
+              <p className="mt-1 text-sm text-red-700">
                 Este campo es obligatorio
               </p>
             )}
@@ -151,18 +148,20 @@ const ContactForm = () => {
           <div>
             <label
               htmlFor="email"
-              className="block font-mono text-[10px] uppercase tracking-[0.25em] text-brand-navy/60 mb-2"
+              className="block text-sm font-bold text-brand-navy mb-2"
             >
               Email
             </label>
             <input
+              id="email"
+              aria-invalid={!!errors.email}
               {...register("email", { required: true })}
               type="email"
               maxLength={255}
-              className={`w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/15 focus:border-brand-navy outline-none transition-colors`}
+              className={`w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/50 focus:border-brand-navy outline-none transition-colors`}
             />
             {errors.email && (
-              <p className="text-xs text-brand-orange">
+              <p className="mt-1 text-sm text-red-700">
                 Este campo es obligatorio
               </p>
             )}
@@ -171,18 +170,20 @@ const ContactForm = () => {
           <div>
             <label
               htmlFor="message"
-              className="block font-mono text-[10px] uppercase tracking-[0.25em] text-brand-navy/60 mb-2"
+              className="block text-sm font-bold text-brand-navy mb-2"
             >
               Mensaje
             </label>
             <textarea
+              id="message"
+              aria-invalid={!!errors.message}
               {...register("message", { required: true })}
               rows={5}
               maxLength={2000}
-              className={`w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/15 focus:border-brand-navy outline-none transition-colors resize-none`}
+              className={`w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/50 focus:border-brand-navy outline-none transition-colors resize-none`}
             />
             {errors.message && (
-              <p className="text-xs text-brand-orange">
+              <p className="mt-1 text-sm text-red-700">
                 Este campo es obligatorio
               </p>
             )}
@@ -205,7 +206,7 @@ const ContactForm = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full sm:w-auto px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange hover:text-brand-ink transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSubmitting ? "Enviando…" : "Enviar mensaje"}
           </button>

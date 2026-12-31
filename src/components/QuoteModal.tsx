@@ -38,14 +38,26 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
   });
 
   useEffect(() => {
-    if (open) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }
-  }, [open]);
+    if (!open) return;
+
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const originalOverflow = document.body.style.overflow;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setSent(false);
+      reset();
+      onClose();
+    };
+
+    document.body.style.overflow = "hidden";
+    document.getElementById("quote-name")?.focus();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener("keydown", onKey);
+      previousFocus?.focus();
+    };
+  }, [open, onClose, reset]);
 
   if (!open) return null;
 
@@ -73,26 +85,26 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
   return (
     <div className="fixed inset-0 z-999 flex items-center justify-center px-4">
       <div
-        className="absolute inset-0 bg-brand-navy/70 backdrop-blur-[2px]"
+        className="modal-backdrop absolute inset-0 bg-brand-navy/70 backdrop-blur-[2px]"
         onClick={handleClose}
       />
-      <div className="relative w-full max-w-xl bg-brand-white rounded-2xl shadow-[0_40px_120px_-60px_rgba(37,75,94,0.9)] overflow-hidden flex flex-col max-h-[90dvh]">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quote-title"
+        className="modal-panel relative w-full max-w-xl bg-brand-white rounded-2xl shadow-[0_40px_120px_-60px_rgba(37,75,94,0.9)] overflow-hidden flex flex-col max-h-[90dvh]">
         <div className="flex items-start justify-between px-6 sm:px-10 pt-8 sm:pt-10">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-sky mb-3 flex items-center gap-3">
-              <span className="w-10 h-px bg-brand-sky" />
-              Solicitar cotización
-            </p>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-navy">
+            <h3 id="quote-title" className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-navy">
               Cuenta tu proyecto
             </h3>
-            <p className="mt-2 text-sm sm:text-base text-brand-navy/60 max-w-md">
+            <p className="mt-2 text-sm sm:text-base text-brand-navy/80 max-w-md">
               Completa estos datos y recibe un presupuesto en menos de 48 horas.
             </p>
           </div>
           <button
             onClick={handleClose}
-            className="ml-4 mt-1 text-brand-navy/40 hover:text-brand-navy transition-colors"
+            className="ml-4 mt-1 text-brand-navy/80 hover:text-brand-navy transition-colors"
             aria-label="Cerrar"
           >
             <svg
@@ -117,40 +129,43 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
           {!sent ? (
             <form onSubmit={handleSubmit(onSubmit)} className="px-6 sm:px-10 pb-8 sm:pb-10 mt-8 space-y-5">
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/70">
+                <label htmlFor="quote-name" className="text-sm font-bold text-brand-navy">
                   Nombre y apellido / Empresa
                 </label>
                 <input
+                  id="quote-name"
                   {...register("name", { required: true })}
                   placeholder="Ej. Juan Pérez / Mi Empresa SAC"
-                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/10 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy placeholder:text-brand-navy/40"
+                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/50 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy placeholder:text-brand-navy/75"
                 />
                 {errors.name && (
-                  <p className="text-xs text-brand-orange">Este campo es obligatorio</p>
+                  <p className="text-sm text-red-700">Este campo es obligatorio</p>
                 )}
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/70">
+                <label htmlFor="quote-contact" className="text-sm font-bold text-brand-navy">
                   Teléfono o correo
                 </label>
                 <input
+                  id="quote-contact"
                   {...register("contact", { required: true })}
                   placeholder="Ej. +51 999 999 999 o nombre@empresa.com"
-                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/10 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy placeholder:text-brand-navy/40"
+                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/50 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy placeholder:text-brand-navy/75"
                 />
                 {errors.contact && (
-                  <p className="text-xs text-brand-orange">Este campo es obligatorio</p>
+                  <p className="text-sm text-red-700">Este campo es obligatorio</p>
                 )}
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/70">
+                <label htmlFor="quote-projectType" className="text-sm font-bold text-brand-navy">
                   Tipo de proyecto
                 </label>
                 <select
+                  id="quote-projectType"
                   {...register("projectType", { required: true })}
-                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/10 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy"
+                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/50 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy"
                 >
                   <option value="" disabled>
                     Selecciona una opción
@@ -162,17 +177,18 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                   <option value="Otro">Otro</option>
                 </select>
                 {errors.projectType && (
-                  <p className="text-xs text-brand-orange">Este campo es obligatorio</p>
+                  <p className="text-sm text-red-700">Este campo es obligatorio</p>
                 )}
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/70">
+                <label htmlFor="quote-budget" className="text-sm font-bold text-brand-navy">
                   Presupuesto aproximado (opcional)
                 </label>
                 <select
+                  id="quote-budget"
                   {...register("budget")}
-                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/10 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy"
+                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/50 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy"
                 >
                   <option value="">A definir</option>
                   <option value="< S/ 2,000">&lt; S/ 2,000</option>
@@ -183,30 +199,31 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy/70">
+                <label htmlFor="quote-description" className="text-sm font-bold text-brand-navy">
                   ¿Qué necesitas?
                 </label>
                 <textarea
+                  id="quote-description"
                   {...register("description", { required: true })}
                   rows={5}
                   placeholder="Ej. Necesito una página web para mi negocio, o un sistema para controlar ventas e inventario..."
-                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/10 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy placeholder:text-brand-navy/40 resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-brand-navy/50 focus:border-brand-orange/80 focus:outline-none focus:ring-2 focus:ring-brand-orange/10 transition-colors text-brand-navy placeholder:text-brand-navy/75 resize-none"
                 />
                 {errors.description && (
-                  <p className="text-xs text-brand-orange">Este campo es obligatorio</p>
+                  <p className="text-sm text-red-700">Este campo es obligatorio</p>
                 )}
               </div>
 
               <div className="flex flex-col gap-4 pt-2">
-                <p className="text-xs text-brand-navy/70 text-center">
+                <p className="text-xs text-brand-navy/80 text-center">
                   {paymentNote}
                 </p>
-                <p className="text-xs text-brand-navy/50 text-center">
+                <p className="text-xs text-brand-navy/80 text-center">
                   Se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que enviarlo.
                 </p>
                 <button
                   type="submit"
-                  className="w-full px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange transition-colors duration-300 text-center"
+                  className="w-full px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange hover:text-brand-ink transition-colors duration-300 text-center"
                 >
                   Continuar en WhatsApp
                 </button>
@@ -235,14 +252,14 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                 <h4 className="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-navy">
                   Envía el mensaje en WhatsApp
                 </h4>
-                <p className="mt-2 text-brand-navy/60 max-w-md mx-auto">
+                <p className="mt-2 text-brand-navy/80 max-w-md mx-auto">
                   Tu solicitud ya está escrita ahí. Cuando la envíes, recibirás un presupuesto en menos de 48 horas.
                 </p>
               </div>
               <div className="flex flex-col gap-3">
                 <button
                   onClick={handleClose}
-                  className="w-full px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange transition-colors duration-300"
+                  className="w-full px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange hover:text-brand-ink transition-colors duration-300"
                 >
                   Cerrar
                 </button>

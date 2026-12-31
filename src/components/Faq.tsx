@@ -9,16 +9,11 @@ const Faq = () => {
   return (
     <section
       id="faq"
-      className="px-6 md:px-10 py-32 bg-brand-white border-t border-brand-navy/10 scroll-mt-24"
+      className="px-6 md:px-10 py-20 md:py-28 bg-brand-white border-t border-brand-navy/10 scroll-mt-24"
     >
-      <div className="max-w-5xl mx-auto">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-sky mb-6 flex items-center gap-3">
-          <span className="w-12 h-px bg-brand-sky" />
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-10 max-w-3xl">
           Preguntas frecuentes
-        </p>
-        <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-16 max-w-3xl">
-          Lo que conviene saber{" "}
-          <span className="text-brand-orange italic">antes de empezar</span>
         </h2>
         <ul className="divide-y divide-brand-navy/10 border-y border-brand-navy/10">
           {faqs.map((f, i) => {
@@ -31,7 +26,7 @@ const Faq = () => {
                   aria-expanded={isOpen}
                   className="w-full flex items-center justify-between gap-6 py-6 text-left group"
                 >
-                  <span className="text-lg md:text-2xl font-bold tracking-tight group-hover:text-brand-orange transition-colors">
+                  <span className="text-lg md:text-2xl font-bold tracking-tight group-hover:text-brand-sky transition-colors">
                     {f.q}
                   </span>
                   <span
@@ -53,11 +48,11 @@ const Faq = () => {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-brand-navy/70 leading-relaxed max-w-3xl pr-14">
+                    <p className="text-brand-navy/80 leading-relaxed max-w-3xl pr-14">
                       {f.a}
                     </p>
                     {f.list && (
-                      <ul className="mt-3 list-disc space-y-1 pl-5 text-brand-navy/70">
+                      <ul className="mt-3 list-disc space-y-1 pl-5 text-brand-navy/80">
                         {f.list.map((li) => (
                           <li key={li}>{li}</li>
                         ))}

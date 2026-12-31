@@ -16,33 +16,29 @@ export default function CTA() {
   return (
     <section
       id="contacto"
-      className="bg-brand-white text-brand-navy px-6 md:px-10 py-32 border-t border-brand-navy/10"
+      className="bg-brand-white text-brand-navy px-6 md:px-10 py-20 md:py-28 border-t border-brand-navy/10"
     >
       <div className="max-w-6xl mx-auto">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-sky mb-6 flex items-center gap-3">
-          <span className="w-12 h-px bg-brand-sky" />
-          Contacto
-        </p>
-        <h2 className="text-5xl md:text-8xl font-extrabold tracking-tighter mb-10 leading-[0.9]">
+        <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-6 leading-[0.9]">
           Escribe{" "}
-          <span className="text-brand-orange italic">por WhatsApp</span>
+          por WhatsApp
         </h2>
-        <p className="text-lg md:text-xl text-brand-navy/60 max-w-2xl mb-12 leading-relaxed">
+        <p className="text-lg md:text-xl text-brand-navy/80 max-w-2xl mb-8 leading-relaxed">
           Cuenta qué negocio tienes y qué necesitas. Recibes un presupuesto en
           menos de 48 h.
         </p>
 
-        <div className="flex justify-center">
+        <div>
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackCta("whatsapp", "footer_cta")}
             data-cta="whatsapp"
-            className="group flex w-full md:max-w-md items-center justify-between px-8 py-6 bg-brand-orange text-brand-white font-bold rounded-2xl hover:bg-brand-navy hover:text-brand-white transition-colors"
+            className="group flex w-full md:max-w-md items-center justify-between px-8 py-6 bg-brand-orange text-brand-ink font-bold rounded-2xl hover:bg-brand-navy hover:text-brand-white transition-colors"
           >
             <span className="flex flex-col items-start">
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-70">
+              <span className="text-sm font-normal">
                 Vía WhatsApp
               </span>
               <span className="text-xl">Pedir presupuesto</span>
