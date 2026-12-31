@@ -19,17 +19,17 @@ export default function Hero() {
             Consultora de Tecnología · Soluciones a medida para empresas
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[6.5rem] font-extrabold leading-[0.95] tracking-tighter mb-10">
-            Ingeniería y soluciones tecnológicas{" "}
+            Páginas web, cartas digitales{" "}
             <span className="text-brand-orange">
-              para automatizar, integrar y escalar tu negocio
+              y proyectos a medida para tu negocio
             </span>
           </h1>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
             <div>
               <p className="text-xl md:text-2xl text-brand-navy/70 max-w-lg leading-relaxed mb-4">
-                Desarrollamos sistemas a medida, automatizamos procesos con IA e
-                integramos tus herramientas para que tu empresa gane eficiencia
-                y tome mejores decisiones.
+                Creamos landing pages y páginas web, cartas digitales para
+                restaurantes y proyectos a medida según lo que tu negocio
+                necesita.
               </p>
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-brand-navy/40">
                 CÓDIGO QUE ENSEÑA

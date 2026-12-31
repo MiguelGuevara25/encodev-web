@@ -75,6 +75,8 @@ export const digitalMenu = {
   monthly: "S/29 al mes",
   yearly: "S/290 al año",
   activation: "S/99",
+  details:
+    "Funciona con un enlace y un código QR. No necesitas contratar dominio ni hosting.",
 };
 
 export const paymentNote =
@@ -101,17 +103,16 @@ export const faqs = [
     list: [
       "Landing page: de 5 a 7 días útiles.",
       "Página web: de 7 a 12 días útiles.",
-      "Tienda virtual: de 15 a 20 días.",
-      "Sistema a medida: varía mucho. Uno simple puede tomar de 30 a 45 días.",
+      "Proyecto a medida: el plazo y el soporte se definen en la cotización, según lo que necesites.",
     ],
   },
   {
     q: "¿El dominio y el hosting están incluidos?",
-    a: "No. En landing pages, páginas web y proyectos a medida, el dominio, el hosting y el mantenimiento no están incluidos.",
+    a: "No. En landing pages, páginas web y proyectos a medida, el dominio, el hosting y el mantenimiento no están incluidos. Para la carta digital no necesitas contratar dominio ni hosting.",
   },
   {
     q: "¿Ofrecen soporte o mantenimiento?",
-    a: "Las landing pages y páginas web incluyen 2 rondas de cambios y 1 semana de soporte. En sistemas web, el seguimiento dura un mes. En ese tiempo corregimos cualquier error sin costo. El mantenimiento no está incluido: después, los cambios se cotizan según lo que pidas. Cambiar colores cuesta poco, y agregar una sección o una función nueva cuesta más.",
+    a: "Las landing pages y páginas web incluyen 2 rondas de cambios y 1 semana de soporte. En ese tiempo corregimos cualquier error sin costo. En proyectos a medida, el plazo y el soporte se definen en la cotización, según lo que necesites. El mantenimiento no está incluido: después, los cambios se cotizan según lo que pidas. Cambiar colores cuesta poco, y agregar una sección o una función nueva cuesta más.",
   },
 ];
 

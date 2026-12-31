@@ -23,9 +23,11 @@ export default function Navbar() {
         >
           Precios
         </a>
+        {/* Sección "IA" oculta por ahora
         <a href="#ia" className="hover:text-brand-orange transition-colors">
           IA
         </a>
+        */}
         <a
           href="#testimonios"
           className="hover:text-brand-orange transition-colors"

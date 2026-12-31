@@ -101,7 +101,9 @@ const Pricing = () => {
             <h3 className="text-3xl font-extrabold tracking-tighter mb-3">
               {digitalMenu.name}
             </h3>
-            <p className="text-sm text-white/70">Incluye panel.</p>
+            <p className="text-sm text-white/70 leading-relaxed max-w-xs">
+              Incluye panel. {digitalMenu.details}
+            </p>
           </div>
           <div>
             <p className="text-2xl font-extrabold tracking-tight">

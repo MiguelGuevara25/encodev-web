@@ -34,7 +34,7 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
               <Image src={Logo} alt="Logo Encodev" width={160} height={160} />
             </div>
             <p className="text-white/50 mt-4 max-w-sm leading-relaxed">
-              Consultora de Tecnología. Desarrollamos sistemas a medida, automatizamos procesos con IA e integramos tus herramientas para que tu empresa gane eficiencia y escale.
+              Consultora de Tecnología. Creamos páginas web, cartas digitales para restaurantes y proyectos a medida.
             </p>
           </div>
           <div>

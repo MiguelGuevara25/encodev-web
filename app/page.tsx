@@ -1,4 +1,5 @@
-import AiLab from "@/src/components/AiLab";
+// Sección "IA" oculta por ahora: descomentar aquí, abajo y en Navbar.
+// import AiLab from "@/src/components/AiLab";
 import CTA from "@/src/components/CTA";
 import Faq from "@/src/components/Faq";
 import Footer from "@/src/components/Footer";
@@ -19,7 +20,7 @@ export default function Home() {
       <Services />
       <Pricing />
       <Testimonials />
-      <AiLab />
+      {/* <AiLab /> */}
       <Faq />
       <ContactForm />
       <CTA />
