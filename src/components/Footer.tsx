@@ -32,7 +32,7 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
           <div className="col-span-2">
             <div>
-              <Image src={Logo} alt="Logo Encodev" width={160} height={160} />
+              <Image src={Logo} alt="Logo Encodev" width={160} height={31} />
             </div>
             <p className="text-white/80 mt-4 max-w-sm leading-relaxed">
               Páginas web, cartas digitales para restaurantes y proyectos a medida.
@@ -56,6 +56,11 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
                   )}
                 </li>
               ))}
+              <li>
+                <Link href="/carta-digital" className={linkClass}>
+                  Carta digital
+                </Link>
+              </li>
               <li>
                 <Link href="/clases" className={linkClass}>
                   Clases

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { digitalMenu, plans, pricingNote } from "../data";
 
 const Pricing = () => {
@@ -97,6 +98,12 @@ const Pricing = () => {
             <p className="text-sm text-white/80 leading-relaxed max-w-md">
               Incluye panel. {digitalMenu.details}
             </p>
+            <Link
+              href="/carta-digital"
+              className="mt-2 inline-block py-2 font-bold underline decoration-brand-orange decoration-2 underline-offset-4"
+            >
+              Ver cómo funciona
+            </Link>
           </div>
           <div>
             <p className="text-2xl font-extrabold tracking-tight">

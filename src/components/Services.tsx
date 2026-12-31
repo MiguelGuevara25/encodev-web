@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { services } from "../data";
 
 export default function Services() {
@@ -14,6 +15,14 @@ export default function Services() {
               <p className="text-brand-navy/80 leading-relaxed">
                 {s.description}
               </p>
+              {s.href && (
+                <Link
+                  href={s.href}
+                  className="inline-block py-2 font-bold underline decoration-brand-orange decoration-2 underline-offset-4"
+                >
+                  {s.linkLabel}
+                </Link>
+              )}
             </div>
           ))}
         </div>

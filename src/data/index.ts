@@ -8,6 +8,8 @@ export const services = [
     title: "Carta digital",
     description:
       "Tus clientes escanean un código QR y ven la carta de tu restaurante en su celular. También puedes compartirla con un enlace. Incluye panel.",
+    href: "/carta-digital",
+    linkLabel: "Ver la carta digital",
   },
   {
     title: "Proyectos a medida",
