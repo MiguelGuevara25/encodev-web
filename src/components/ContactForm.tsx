@@ -1,18 +1,30 @@
 "use client";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
+
+// Clave pública de Web3Forms: indica a qué correo llegan los mensajes.
+// Se obtiene en https://web3forms.com y puede estar en el código del sitio.
+const WEB3FORMS_ACCESS_KEY = "ff1f08df-9201-4108-8e0b-7f8b4c1311d2";
+const WEB3FORMS_URL = "https://api.web3forms.com/submit";
+const WHATSAPP_URL = "https://wa.me/51931130017";
 
 type ContactFormValues = {
   plan: string;
   name: string;
   email: string;
   message: string;
+  botcheck: boolean;
 };
 
+type SendStatus = "idle" | "success" | "error";
+
 const ContactForm = () => {
+  const [status, setStatus] = useState<SendStatus>("idle");
+
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<ContactFormValues>({
     defaultValues: {
@@ -20,13 +32,48 @@ const ContactForm = () => {
       name: "",
       email: "",
       message: "",
+      botcheck: false,
     },
   });
 
-  const onSubmit = (data: ContactFormValues) => {
-    console.log("Formulario de contacto enviado:", data);
-    alert("Mensaje enviado correctamente. Te responderemos en menos de 48 h.");
-    reset();
+  const onSubmit = async (data: ContactFormValues) => {
+    setStatus("idle");
+
+    try {
+      if (!WEB3FORMS_ACCESS_KEY) {
+        throw new Error("Falta configurar WEB3FORMS_ACCESS_KEY");
+      }
+
+      const response = await fetch(WEB3FORMS_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Nuevo mensaje de ${data.name} - encodev.site`,
+          from_name: "Formulario de encodev.site",
+          name: data.name,
+          email: data.email,
+          paquete: data.plan || "Aún no lo tengo claro",
+          message: data.message,
+          botcheck: data.botcheck,
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message ?? `Error ${response.status}`);
+      }
+
+      reset();
+      setStatus("success");
+    } catch (error) {
+      console.error("No se pudo enviar el formulario:", error);
+      setStatus("error");
+    }
   };
 
   return (
@@ -62,7 +109,7 @@ const ContactForm = () => {
             </label>
 
             <select
-              {...register("plan", { required: true })}
+              {...register("plan")}
               className="w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/15 focus:border-brand-navy outline-none transition-colors"
             >
               <option value="">Aún no lo tengo claro</option>
@@ -72,11 +119,6 @@ const ContactForm = () => {
               </option>
               <option value="Premium">Premium · USD 4.500 – 15.000+</option>
             </select>
-            {errors.plan && (
-              <p className="text-xs text-brand-orange">
-                Este campo es obligatorio
-              </p>
-            )}
           </div>
 
           <div>
@@ -142,12 +184,45 @@ const ContactForm = () => {
             </div>
           </div>
 
+          {/* Trampa para bots: las personas no la ven */}
+          <input
+            type="checkbox"
+            {...register("botcheck")}
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+
           <button
             type="submit"
+            disabled={isSubmitting}
             className="w-full sm:w-auto px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            Enviar mensaje
+            {isSubmitting ? "Enviando…" : "Enviar mensaje"}
           </button>
+
+          <div role="status">
+            {status === "success" && (
+              <p className="font-bold text-brand-navy">
+                Mensaje enviado. Te responderemos en menos de 48 h.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="font-bold text-red-700">
+                No pudimos confirmar el envío de tu mensaje. Inténtalo de nuevo
+                o{" "}
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  escríbenos por WhatsApp
+                </a>
+                .
+              </p>
+            )}
+          </div>
         </form>
       </div>
     </section>

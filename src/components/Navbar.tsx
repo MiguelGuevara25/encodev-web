@@ -27,12 +27,6 @@ export default function Navbar() {
           IA
         </a>
         <a
-          href="#paquetes"
-          className="hover:text-brand-orange transition-colors"
-        >
-          Paquetes
-        </a>
-        <a
           href="#testimonios"
           className="hover:text-brand-orange transition-colors"
         >

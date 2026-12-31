@@ -16,7 +16,7 @@ type QuoteFormValues = {
   budget: string;
 };
 
-const WHATSAPP_NUMBER = "519311300017";
+const WHATSAPP_NUMBER = "51931130017";
 
 export default function QuoteModal({ open, onClose }: QuoteModalProps) {
   const [sent, setSent] = useState(false);

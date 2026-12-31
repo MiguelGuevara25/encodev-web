@@ -2,12 +2,11 @@
 
 export default function CTA() {
   const WHATSAPP_URL =
-    "https://wa.me/+51931130017?text=Hola%20Encodev%2C%20quiero%20un%20presupuesto%20para%20mi%20proyecto.";
-  const CALENDAR_URL = "https://calendly.com/encodev/30min";
+    "https://wa.me/51931130017?text=Hola%20Encodev%2C%20quiero%20un%20presupuesto%20para%20mi%20proyecto.";
 
   type CtaSource = "hero" | "footer_cta" | "nav";
 
-  function trackCta(channel: "whatsapp" | "calendar", source: CtaSource) {
+  function trackCta(channel: "whatsapp", source: CtaSource) {
     const payload = { event: "cta_click", channel, source, ts: Date.now() };
     // dataLayer para GTM / GA4 si está disponible
     const w = window as unknown as { dataLayer?: unknown[] };
@@ -30,41 +29,22 @@ export default function CTA() {
         </h2>
         <p className="text-lg md:text-xl text-brand-navy/60 max-w-2xl mb-12 leading-relaxed">
           Cuéntanos tu idea y te enviamos un presupuesto claro en menos de 48 h.
-          O agenda una llamada de 30 minutos sin compromiso.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl">
+        <div className="flex justify-center">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackCta("whatsapp", "footer_cta")}
             data-cta="whatsapp"
-            className="group flex items-center justify-between px-8 py-6 bg-brand-orange text-brand-white font-bold rounded-2xl hover:bg-brand-navy hover:text-brand-white transition-colors"
+            className="group flex w-full md:max-w-md items-center justify-between px-8 py-6 bg-brand-orange text-brand-white font-bold rounded-2xl hover:bg-brand-navy hover:text-brand-white transition-colors"
           >
             <span className="flex flex-col items-start">
               <span className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-70">
                 Vía WhatsApp
               </span>
               <span className="text-xl">Pedir presupuesto</span>
-            </span>
-            <span className="text-2xl group-hover:translate-x-1 transition-transform">
-              →
-            </span>
-          </a>
-          <a
-            href={CALENDAR_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackCta("calendar", "footer_cta")}
-            data-cta="calendar"
-            className="group flex items-center justify-between px-8 py-6 border border-brand-navy/20 font-bold rounded-2xl hover:border-brand-navy hover:text-brand-white hover:bg-brand-navy transition-colors"
-          >
-            <span className="flex flex-col items-start">
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-70">
-                Calendly · 30 min
-              </span>
-              <span className="text-xl">Agendar llamada</span>
             </span>
             <span className="text-2xl group-hover:translate-x-1 transition-transform">
               →

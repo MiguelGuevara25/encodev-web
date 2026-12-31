@@ -5,11 +5,10 @@ import Logo from "../assets/img/logo_L.webp";
 
 export default function Footer() {
   const WHATSAPP_URL =
-    "https://wa.me/000000000000?text=Hola%20Encodev%2C%20quiero%20un%20presupuesto%20para%20mi%20proyecto.";
-  const CALENDAR_URL = "https://calendly.com/encodev/30min";
+    "https://wa.me/51931130017?text=Hola%20Encodev%2C%20quiero%20un%20presupuesto%20para%20mi%20proyecto.";
 
   type CtaSource = "hero" | "footer_cta" | "nav";
-  function trackCta(channel: "whatsapp" | "calendar", source: CtaSource) {
+  function trackCta(channel: "whatsapp", source: CtaSource) {
     const payload = { event: "cta_click", channel, source, ts: Date.now() };
     // dataLayer para GTM / GA4 si está disponible
     const w = window as unknown as { dataLayer?: unknown[] };
@@ -97,17 +96,6 @@ export default function Footer() {
                   className="hover:text-brand-orange transition-colors"
                 >
                   WhatsApp
-                </a>
-              </li>
-              <li>
-                <a
-                  href={CALENDAR_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackCta("calendar", "nav")}
-                  className="hover:text-brand-orange transition-colors"
-                >
-                  Agendar
                 </a>
               </li>
             </ul>
