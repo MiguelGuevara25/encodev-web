@@ -4,6 +4,8 @@
   --color-brand-sky: #749fb4;
   --color-brand-orange: #ec8c35;
   --color-brand-navy: #254b5e;
+  /* Naranja un poco más oscuro, solo para letras grandes sobre blanco */
+  --color-brand-orange-text: #d9741a;
   --color-brand-white: #fff;
   /* Azul de la marca más oscuro, solo para letras sobre naranja */
   --color-brand-ink: #12303d;
@@ -31,6 +33,16 @@ html {
 :focus-visible {
   outline: 3px solid var(--color-brand-orange);
   outline-offset: 3px;
+}
+
+/* En los formularios (fondo blanco) el azul se distingue mejor que el naranja */
+:is(input, select, textarea):focus-visible {
+  outline-color: var(--color-brand-navy);
+}
+
+/* Al saltar a un campo con error, deja ver también su nombre */
+dialog :is(input, select, textarea) {
+  scroll-margin-block: 3rem;
 }
 
 /* La primera tarjeta se alinea con el resto de la página (72rem = max-w-6xl) */
@@ -114,7 +126,7 @@ html {
   }
 }
 
-.modal-backdrop {
+.modal-panel::backdrop {
   animation: modal-backdrop 200ms ease-out;
 }
 

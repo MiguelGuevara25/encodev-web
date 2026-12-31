@@ -1,6 +1,5 @@
 // Sección "IA" oculta por ahora: descomentar aquí, abajo y en Navbar.
 // import AiLab from "@/src/components/AiLab";
-import CTA from "@/src/components/CTA";
 import Faq from "@/src/components/Faq";
 import Footer from "@/src/components/Footer";
 import ContactForm from "@/src/components/ContactForm";
@@ -10,6 +9,7 @@ import Navbar from "@/src/components/Navbar";
 import Process from "@/src/components/Process";
 import Pricing from "@/src/components/Pricing";
 import Projects from "@/src/components/Projects";
+import QuoteProvider from "@/src/components/QuoteProvider";
 import Services from "@/src/components/Services";
 // Testimonios ocultos hasta tener testimonios para publicar: descomentar aquí, abajo y en Navbar.
 // import Testimonials from "@/src/components/Testimonials";
@@ -22,17 +22,20 @@ export default async function Home() {
   return (
     <div className="bg-brand-white text-brand-navy font-display selection:bg-brand-orange/20">
       <JsonLd data={homeSchema} />
-      <Navbar />
-      <Hero projects={projects} />
-      <Projects />
-      <Services />
-      <Pricing />
-      <Process />
-      {/* <Testimonials /> */}
-      {/* <AiLab /> */}
-      <Faq />
-      <ContactForm />
-      <CTA />
+      <QuoteProvider>
+        <Navbar />
+        <main id="contenido">
+          <Hero projects={projects} />
+          <Services />
+          <Projects />
+          <Process />
+          <Pricing />
+          {/* <Testimonials /> */}
+          {/* <AiLab /> */}
+          <Faq />
+          <ContactForm />
+        </main>
+      </QuoteProvider>
       <Footer />
     </div>
   );

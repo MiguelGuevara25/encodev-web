@@ -1,14 +1,12 @@
 "use client";
 
-import { useCallback, useState } from "react";
 import ProjectStrip from "./ProjectStrip";
-import QuoteModal from "./QuoteModal";
+import { useQuote } from "./QuoteProvider";
 import { TRUST_METRICS } from "../data";
 import { ProyectoWP } from "../interface";
 
 export default function Hero({ projects }: { projects: ProyectoWP[] }) {
-  const [open, setOpen] = useState(false);
-  const closeModal = useCallback(() => setOpen(false), []);
+  const openQuote = useQuote();
 
   return (
     <>
@@ -17,7 +15,7 @@ export default function Hero({ projects }: { projects: ProyectoWP[] }) {
           <div className="max-w-6xl mx-auto">
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[6rem] font-extrabold leading-[0.95] tracking-[-0.04em] mb-8">
               La página web de tu negocio,{" "}
-              <span className="text-brand-orange">desde S/650</span>
+              <span className="text-brand-orange-text">desde S/650</span>
             </h1>
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
               <p className="text-lg text-brand-navy/80 max-w-xl leading-relaxed">
@@ -28,7 +26,8 @@ export default function Hero({ projects }: { projects: ProyectoWP[] }) {
               </p>
               <div className="flex flex-wrap gap-4 shrink-0">
                 <button
-                  onClick={() => setOpen(true)}
+                  type="button"
+                  onClick={openQuote}
                   className="px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange hover:text-brand-ink transition-colors duration-300"
                 >
                   Solicitar cotización
@@ -66,8 +65,6 @@ export default function Hero({ projects }: { projects: ProyectoWP[] }) {
           ))}
         </div>
       </section>
-
-      <QuoteModal open={open} onClose={closeModal} />
     </>
   );
 }

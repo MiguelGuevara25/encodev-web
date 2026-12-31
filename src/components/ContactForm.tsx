@@ -2,16 +2,35 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { paymentNote } from "../data";
+import FieldError from "./FieldError";
 
 // Clave pública de Web3Forms: indica a qué correo llegan los mensajes.
 // Se obtiene en https://web3forms.com y puede estar en el código del sitio.
 const WEB3FORMS_ACCESS_KEY = "ff1f08df-9201-4108-8e0b-7f8b4c1311d2";
 const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-const WHATSAPP_URL = "https://wa.me/51931130017";
+const WHATSAPP_URL =
+  "https://wa.me/51931130017?text=Hola%20Encodev%2C%20quiero%20un%20presupuesto%20para%20mi%20proyecto.";
+
+const labelClass = "block text-sm font-bold text-brand-navy mb-2";
+const fieldClass =
+  "w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/50 focus:border-brand-navy transition-colors";
+
+// Avisa a Google Tag Manager / GA4, si está disponible
+function trackWhatsApp() {
+  const w = window as unknown as { dataLayer?: unknown[] };
+  if (!Array.isArray(w.dataLayer)) return;
+  w.dataLayer.push({
+    event: "cta_click",
+    channel: "whatsapp",
+    source: "footer_cta",
+    ts: Date.now(),
+  });
+}
 
 type ContactFormValues = {
   plan: string;
   name: string;
+  phone: string;
   email: string;
   message: string;
   botcheck: boolean;
@@ -31,6 +50,7 @@ const ContactForm = () => {
     defaultValues: {
       plan: "",
       name: "",
+      phone: "",
       email: "",
       message: "",
       botcheck: false,
@@ -56,7 +76,9 @@ const ContactForm = () => {
           subject: `Nuevo mensaje de ${data.name} - encodev.site`,
           from_name: "Formulario de encodev.site",
           name: data.name,
-          email: data.email,
+          // Web3Forms usa "email" para responder: solo se envía si lo escribieron
+          ...(data.email.trim() && { email: data.email.trim() }),
+          whatsapp: data.phone.trim() || "No lo dejó",
           servicio: data.plan || "Aún no lo tengo claro",
           message: data.message,
           botcheck: data.botcheck,
@@ -79,7 +101,7 @@ const ContactForm = () => {
 
   return (
     <section
-      id="formulario"
+      id="contacto"
       className="px-6 md:px-10 py-20 md:py-28 bg-brand-white border-t border-brand-navy/10"
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
@@ -94,16 +116,28 @@ const ContactForm = () => {
           <p className="mt-4 text-sm text-brand-navy/80 leading-relaxed">
             {paymentNote}
           </p>
+          <p className="mt-8 font-bold">¿Prefieres escribir directo?</p>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={trackWhatsApp}
+            className="mt-3 inline-block px-8 py-4 bg-brand-orange text-brand-ink font-bold rounded-full hover:bg-brand-navy hover:text-white transition-colors"
+          >
+            Pedir presupuesto por WhatsApp
+          </a>
         </div>
 
         <form
+          id="formulario"
+          noValidate
           onSubmit={handleSubmit(onSubmit)}
           className="md:col-span-7 space-y-6"
         >
           <div>
             <label
               htmlFor="plan"
-              className="block text-sm font-bold text-brand-navy mb-2"
+              className={labelClass}
             >
               Servicio de interés
             </label>
@@ -111,7 +145,7 @@ const ContactForm = () => {
             <select
               id="plan"
               {...register("plan")}
-              className="w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/50 focus:border-brand-navy outline-none transition-colors"
+              className={fieldClass}
             >
               <option value="">Aún no lo tengo claro</option>
               <option value="Landing page">Landing page · desde S/650</option>
@@ -126,72 +160,94 @@ const ContactForm = () => {
           </div>
 
           <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-bold text-brand-navy mb-2"
-            >
+            <label htmlFor="name" className={labelClass}>
               Nombre
             </label>
             <input
               id="name"
+              autoComplete="name"
+              {...register("name", { required: "Escribe tu nombre" })}
               aria-invalid={!!errors.name}
-              {...register("name", { required: true })}
-              className={`w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/50 focus:border-brand-navy outline-none transition-colors`}
+              aria-describedby={errors.name && "name-error"}
+              className={fieldClass}
             />
-            {errors.name && (
-              <p className="mt-1 text-sm text-red-700">
-                Este campo es obligatorio
-              </p>
-            )}
+            <FieldError id="name-error" text={errors.name?.message} />
           </div>
 
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-bold text-brand-navy mb-2"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              aria-invalid={!!errors.email}
-              {...register("email", { required: true })}
-              type="email"
-              maxLength={255}
-              className={`w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/50 focus:border-brand-navy outline-none transition-colors`}
-            />
-            {errors.email && (
-              <p className="mt-1 text-sm text-red-700">
-                Este campo es obligatorio
-              </p>
-            )}
-          </div>
+          <fieldset>
+            <legend className="text-sm text-brand-navy/80 mb-4">
+              Deja tu WhatsApp o tu correo. Con uno basta.
+            </legend>
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label htmlFor="phone" className={labelClass}>
+                  WhatsApp
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={30}
+                  {...register("phone", {
+                    validate: (phone, { email }) => {
+                      if (!phone.trim())
+                        return (
+                          !!email.trim() || "Escribe tu WhatsApp o tu correo"
+                        );
+                      return (
+                        phone.replace(/\D/g, "").length >= 7 ||
+                        "Revisa el número, parece incompleto"
+                      );
+                    },
+                  })}
+                  aria-invalid={!!errors.phone}
+                  aria-describedby={errors.phone && "phone-error"}
+                  className={fieldClass}
+                />
+                <FieldError id="phone-error" text={errors.phone?.message} />
+              </div>
+              <div>
+                <label htmlFor="email" className={labelClass}>
+                  Correo
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={255}
+                  {...register("email", {
+                    // Al llenar el correo, el WhatsApp deja de ser obligatorio
+                    deps: "phone",
+                    validate: (email) =>
+                      !email.trim() ||
+                      /^\S+@\S+\.\S+$/.test(email.trim()) ||
+                      "Revisa el correo. Ejemplo: nombre@empresa.com",
+                  })}
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email && "email-error"}
+                  className={fieldClass}
+                />
+                <FieldError id="email-error" text={errors.email?.message} />
+              </div>
+            </div>
+          </fieldset>
 
           <div>
-            <label
-              htmlFor="message"
-              className="block text-sm font-bold text-brand-navy mb-2"
-            >
+            <label htmlFor="message" className={labelClass}>
               Mensaje
             </label>
             <textarea
               id="message"
-              aria-invalid={!!errors.message}
-              {...register("message", { required: true })}
+              {...register("message", {
+                required: "Cuenta en una línea qué necesitas",
+              })}
               rows={5}
               maxLength={2000}
-              className={`w-full px-4 py-3 rounded-xl bg-white border border-brand-navy/50 focus:border-brand-navy outline-none transition-colors resize-none`}
+              aria-invalid={!!errors.message}
+              aria-describedby={errors.message && "message-error"}
+              className={`${fieldClass} resize-none`}
             />
-            {errors.message && (
-              <p className="mt-1 text-sm text-red-700">
-                Este campo es obligatorio
-              </p>
-            )}
-            <div className="flex justify-between mt-2">
-              {/* <span className="text-xs text-brand-navy/40 tabular-nums">
-                {form.message.length}/2000
-              </span> */}
-            </div>
+            <FieldError id="message-error" text={errors.message?.message} />
           </div>
 
           {/* Trampa para bots: las personas no la ven */}

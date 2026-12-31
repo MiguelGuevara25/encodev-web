@@ -24,6 +24,7 @@ const Faq = () => {
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
+                  aria-controls={`respuesta-${i}`}
                   className="w-full flex items-center justify-between gap-6 py-6 text-left group"
                 >
                   <span className="text-lg md:text-2xl font-bold tracking-tight group-hover:text-brand-sky transition-colors">
@@ -41,6 +42,8 @@ const Faq = () => {
                   </span>
                 </button>
                 <div
+                  id={`respuesta-${i}`}
+                  inert={!isOpen}
                   className={`grid transition-all duration-300 ease-out ${
                     isOpen
                       ? "grid-rows-[1fr] opacity-100 pb-6"

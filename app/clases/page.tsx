@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Footer from "@/src/components/Footer";
+import PageHeader from "@/src/components/PageHeader";
 
 const title = "Clases y mentoría en desarrollo web — Encodev";
 const description =
@@ -34,18 +34,8 @@ export const metadata: Metadata = {
 export default function Clases() {
   return (
     <div className="flex min-h-screen flex-col bg-brand-white text-brand-navy selection:bg-brand-orange/20">
-      <header className="px-6 md:px-10 py-8 flex justify-between items-center gap-6">
-        <span className="font-extrabold text-2xl tracking-tighter">
-          ENCODEV.
-        </span>
-        <Link
-          href="/"
-          className="py-3 text-sm font-bold hover:text-brand-sky transition-colors"
-        >
-          ← Volver al inicio
-        </Link>
-      </header>
-      <main className="flex-1 px-6 md:px-10 py-24">
+      <PageHeader />
+      <main id="contenido" className="flex-1 px-6 md:px-10 py-24">
         <div className="max-w-6xl mx-auto">
           <span className="inline-block text-sm font-bold bg-brand-orange text-brand-ink px-3 py-1.5 rounded-full mb-6">
             Próximamente plataforma

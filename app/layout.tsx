@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SkipLink from "@/src/components/SkipLink";
 import WhatsAppButton from "@/src/components/WhatsAppButton";
 import "./globals.css";
 import "@fontsource-variable/sora/wght.css";
@@ -74,6 +75,7 @@ export default function RootLayout({
       className={`h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <SkipLink />
         {children}
         <WhatsAppButton />
       </body>

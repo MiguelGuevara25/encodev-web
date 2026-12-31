@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import Footer from "@/src/components/Footer";
+import PageHeader from "@/src/components/PageHeader";
 import JsonLd from "@/src/components/JsonLd";
 import ejemplo from "@/src/assets/img/carta-ejemplo.webp";
 import { digitalMenu } from "@/src/data";
@@ -99,19 +99,8 @@ export default function CartaDigital() {
   return (
     <div className="bg-brand-white text-brand-navy">
       <JsonLd data={digitalMenuSchema} />
-      <header className="px-6 md:px-10 py-8 flex justify-between items-center gap-6">
-        <span className="font-extrabold text-2xl tracking-tighter">
-          ENCODEV.
-        </span>
-        <Link
-          href="/"
-          className="py-3 text-sm font-bold hover:text-brand-sky transition-colors"
-        >
-          ← Volver al inicio
-        </Link>
-      </header>
-
-      <main>
+      <PageHeader />
+      <main id="contenido">
         <section className="px-6 md:px-10 pt-10 md:pt-14 pb-20 md:pb-28">
           <div className="max-w-6xl mx-auto grid md:grid-cols-[1.5fr_1fr] gap-14 items-center">
             <div>

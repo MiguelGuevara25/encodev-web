@@ -6,8 +6,8 @@ import Logo from "../assets/img/logo_L.webp";
 
 const NAV_LINKS = [
   { hash: "#inicio", label: "Inicio" },
-  { hash: "#proyectos", label: "Proyectos" },
   { hash: "#servicios", label: "Servicios" },
+  { hash: "#proyectos", label: "Proyectos" },
   { hash: "#precios", label: "Precios" },
   { hash: "#contacto", label: "Contacto" },
 ];

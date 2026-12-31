@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Logo from "../assets/img/logo_L.webp";
-import QuoteModal from "./QuoteModal";
+import { useQuote } from "./QuoteProvider";
 
 const LINKS = [
-  { href: "#proyectos", label: "Proyectos" },
   { href: "#servicios", label: "Servicios" },
+  { href: "#proyectos", label: "Proyectos" },
   { href: "#precios", label: "Precios" },
   // Secciones ocultas por ahora:
   // { href: "#ia", label: "IA" },
@@ -18,8 +18,7 @@ const LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [quoteOpen, setQuoteOpen] = useState(false);
-  const closeQuote = useCallback(() => setQuoteOpen(false), []);
+  const openQuote = useQuote();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -73,7 +72,7 @@ export default function Navbar() {
           ))}
           <button
             type="button"
-            onClick={() => setQuoteOpen(true)}
+            onClick={openQuote}
             className="px-6 py-3 rounded-full bg-brand-orange text-brand-ink hover:bg-white transition-colors"
           >
             Solicitar cotización
@@ -134,15 +133,13 @@ export default function Navbar() {
           type="button"
           onClick={() => {
             setOpen(false);
-            setQuoteOpen(true);
+            openQuote();
           }}
           className="mt-8 w-full px-8 py-4 rounded-full bg-brand-orange text-brand-ink font-bold"
         >
           Solicitar cotización
         </button>
       </div>
-
-      <QuoteModal open={quoteOpen} onClose={closeQuote} />
     </>
   );
 }
