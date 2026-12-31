@@ -1,38 +1,32 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import Image from "next/image";
+import ProjectStrip from "./ProjectStrip";
 import QuoteModal from "./QuoteModal";
 import { TRUST_METRICS } from "../data";
 import { ProyectoWP } from "../interface";
 
-export default function Hero({ featured }: { featured?: ProyectoWP }) {
+export default function Hero({ projects }: { projects: ProyectoWP[] }) {
   const [open, setOpen] = useState(false);
   const closeModal = useCallback(() => setOpen(false), []);
-  const project = featured?.camposProyecto;
 
   return (
     <>
-      <header
-        id="inicio"
-        className="md:min-h-screen flex flex-col justify-center px-6 md:px-10 pt-32 pb-16 md:pb-20"
-      >
-        <div className="max-w-6xl mx-auto w-full">
-          <p className="text-base font-bold text-brand-navy/80 mb-5">
-            Páginas web para negocios en Lima y todo el Perú
-          </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[6rem] font-extrabold leading-[0.95] tracking-tighter mb-10">
-            La página web de tu negocio,{" "}
-            <span className="text-brand-orange">desde S/650</span>
-          </h1>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-lg md:text-xl text-brand-navy/80 max-w-lg leading-relaxed mb-8">
-                Encodev también hace cartas digitales para restaurantes, tiendas
-                virtuales y sistemas a medida. Hablas directamente con quien
-                hace tu proyecto.
+      <header id="inicio" className="pt-28 md:pt-36 pb-10 md:pb-12">
+        <div className="px-6 md:px-10">
+          <div className="max-w-6xl mx-auto">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[6rem] font-extrabold leading-[0.95] tracking-[-0.04em] mb-8">
+              La página web de tu negocio,{" "}
+              <span className="text-brand-orange">desde S/650</span>
+            </h1>
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
+              <p className="text-lg text-brand-navy/80 max-w-xl leading-relaxed">
+                Páginas web para negocios en Lima y todo el Perú. Encodev también
+                hace cartas digitales para restaurantes, tiendas virtuales y
+                sistemas a medida. Hablas directamente con quien hace tu
+                proyecto.
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-4 shrink-0">
                 <button
                   onClick={() => setOpen(true)}
                   className="px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange hover:text-brand-ink transition-colors duration-300"
@@ -47,34 +41,9 @@ export default function Hero({ featured }: { featured?: ProyectoWP }) {
                 </a>
               </div>
             </div>
-            {project && (
-              <figure>
-                <a
-                  href={project.urlProyecto}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-shot block overflow-hidden rounded-2xl border border-brand-navy/15"
-                >
-                  <Image
-                    src={
-                      project.imagenPrincipal.node.mediumUrl ??
-                      project.imagenPrincipal.node.sourceUrl
-                    }
-                    alt={`Página web de ${project.nombreCliente} (se abre en otra pestaña)`}
-                    width={768}
-                    height={480}
-                    loading="eager"
-                    fetchPriority="high"
-                    className="w-full aspect-16/10 object-cover object-top"
-                  />
-                </a>
-                <figcaption className="mt-3 text-sm text-brand-navy/80">
-                  Página hecha para {project.nombreCliente}
-                </figcaption>
-              </figure>
-            )}
           </div>
         </div>
+        {projects.length > 0 && <ProjectStrip projects={projects} />}
       </header>
 
       <section

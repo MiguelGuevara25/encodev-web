@@ -20,6 +20,8 @@ body {
 
 html {
   scroll-behavior: smooth !important;
+  /* Alto del menú fijo, para que no tape el inicio de cada sección */
+  scroll-padding-top: 4.5rem;
 }
 
 ::selection {
@@ -83,6 +85,22 @@ html {
   animation: hero-shot 800ms cubic-bezier(0.16, 1, 0.3, 1) 150ms backwards;
 }
 
+/* Franja de trabajos de la portada: avanza una copia completa y vuelve a empezar */
+@keyframes strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.strip-track {
+  animation: strip 60s linear infinite;
+}
+
+.strip:hover .strip-track,
+.strip-paused {
+  animation-play-state: paused;
+}
+
 @keyframes modal-backdrop {
   from {
     opacity: 0;
@@ -111,6 +129,19 @@ html {
 
   .projects-track {
     scroll-behavior: auto;
+  }
+
+  .strip {
+    overflow-x: auto;
+  }
+
+  .strip-track {
+    animation: none;
+  }
+
+  .strip-copy,
+  .strip-control {
+    display: none;
   }
 
   .hero-shot,

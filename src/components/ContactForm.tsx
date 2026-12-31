@@ -80,7 +80,7 @@ const ContactForm = () => {
   return (
     <section
       id="formulario"
-      className="px-6 md:px-10 py-20 md:py-28 bg-brand-white border-t border-brand-navy/10 scroll-mt-24"
+      className="px-6 md:px-10 py-20 md:py-28 bg-brand-white border-t border-brand-navy/10"
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
         <div className="md:col-span-5">

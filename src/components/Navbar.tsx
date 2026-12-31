@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Logo from "../assets/img/logo_L.webp";
+import QuoteModal from "./QuoteModal";
 
 const LINKS = [
   { href: "#proyectos", label: "Proyectos" },
@@ -15,6 +18,8 @@ const LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const closeQuote = useCallback(() => setQuoteOpen(false), []);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -27,7 +32,7 @@ export default function Navbar() {
       buttonRef.current?.focus();
     };
     // Al pasar a pantalla grande el menú móvil deja de existir
-    const desktop = window.matchMedia("(min-width: 48rem)");
+    const desktop = window.matchMedia("(min-width: 64rem)");
     const overflow = document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
@@ -44,23 +49,35 @@ export default function Navbar() {
     <>
       <nav
         aria-label="Principal"
-        className={`fixed top-0 w-full z-50 px-6 md:px-10 py-6 md:py-8 flex justify-between items-center ${
-          open ? "" : "mix-blend-difference"
-        }`}
+        className="fixed top-0 w-full z-50 h-18 px-6 md:px-10 flex justify-between items-center bg-brand-navy text-white border-b border-white/15"
       >
-        <span className="font-extrabold text-2xl tracking-tighter text-white">
-          ENCODEV.
-        </span>
-        <div className="hidden md:flex gap-10 text-xs font-bold uppercase tracking-[0.15em] text-white">
+        <a href="#inicio" onClick={() => setOpen(false)} className="py-3">
+          <Image
+            src={Logo}
+            alt="Encodev, ir al inicio"
+            width={160}
+            height={31}
+            loading="eager"
+            className="w-36 h-auto"
+          />
+        </a>
+        <div className="hidden lg:flex items-center gap-8 text-sm font-bold">
           {LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="hover:text-brand-orange transition-colors"
+              className="py-3 hover:text-brand-orange transition-colors"
             >
               {l.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => setQuoteOpen(true)}
+            className="px-6 py-3 rounded-full bg-brand-orange text-brand-ink hover:bg-white transition-colors"
+          >
+            Solicitar cotización
+          </button>
         </div>
         <button
           ref={buttonRef}
@@ -69,7 +86,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          className="md:hidden -mr-3 w-12 h-12 flex items-center justify-center text-white"
+          className="lg:hidden -mr-3 w-12 h-12 flex items-center justify-center text-white"
         >
           <svg
             width="26"
@@ -96,7 +113,7 @@ export default function Navbar() {
       <div
         id="menu-movil"
         inert={!open}
-        className={`menu-panel md:hidden fixed inset-0 z-40 bg-brand-navy text-white px-6 pt-28 pb-10 overflow-y-auto ${
+        className={`menu-panel lg:hidden fixed inset-0 z-40 bg-brand-navy text-white px-6 pt-28 pb-10 overflow-y-auto ${
           open ? "menu-panel-open" : ""
         }`}
       >
@@ -113,7 +130,19 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(false);
+            setQuoteOpen(true);
+          }}
+          className="mt-8 w-full px-8 py-4 rounded-full bg-brand-orange text-brand-ink font-bold"
+        >
+          Solicitar cotización
+        </button>
       </div>
+
+      <QuoteModal open={quoteOpen} onClose={closeQuote} />
     </>
   );
 }

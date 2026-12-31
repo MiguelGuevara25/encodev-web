@@ -9,7 +9,7 @@ const Faq = () => {
   return (
     <section
       id="faq"
-      className="px-6 md:px-10 py-20 md:py-28 bg-brand-white border-t border-brand-navy/10 scroll-mt-24"
+      className="px-6 md:px-10 py-20 md:py-28 bg-brand-white border-t border-brand-navy/10"
     >
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-10 max-w-3xl">

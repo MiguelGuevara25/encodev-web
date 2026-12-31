@@ -17,6 +17,9 @@
 /.next/
 /out
 
+# imágenes que se generan en cada build
+/public/proyectos/
+
 # production
 /build
 

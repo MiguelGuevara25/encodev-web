@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WhatsAppButton from "@/src/components/WhatsAppButton";
 import "./globals.css";
 import "@fontsource-variable/sora/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
@@ -72,7 +73,10 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <WhatsAppButton />
+      </body>
     </html>
   );
 }

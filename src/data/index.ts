@@ -72,6 +72,29 @@ export const plans: Plan[] = [
 export const pricingNote =
   "Los precios incluyen IGV. Se paga 50% al empezar y 50% al aprobar. El plazo corre desde que entregas tus textos y fotos. El dominio, el hosting y el mantenimiento no están incluidos. El panel puede sumar días a la entrega.";
 
+export const processSteps = [
+  {
+    title: "Escribe qué necesitas",
+    text: "Por WhatsApp o con el formulario. Cuenta qué negocio tienes y qué quieres lograr.",
+  },
+  {
+    title: "Recibe tu presupuesto",
+    text: "Llega en menos de 48 h, junto con los siguientes pasos.",
+  },
+  {
+    title: "Paga el 50% y entrega tus textos y fotos",
+    text: "El plazo corre desde que los entregas.",
+  },
+  {
+    title: "Revisa y pide cambios",
+    text: "Las landing pages y páginas web incluyen 2 rondas de cambios. En proyectos a medida, el plazo y el soporte se definen en la cotización.",
+  },
+  {
+    title: "Aprueba y se publica",
+    text: "Al aprobar pagas el otro 50%. Las landing pages y páginas web tienen 1 semana de soporte.",
+  },
+];
+
 export const digitalMenu = {
   name: "Carta digital",
   monthly: "S/29 al mes",

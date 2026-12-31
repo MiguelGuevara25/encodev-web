@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { cache } from "react";
 import axios from "axios";
 import { ProyectoWP } from "../interface";
@@ -22,6 +24,16 @@ async function fetchWP(query: string) {
     console.error("Error conectando con WordPress:", error);
     return null;
   }
+}
+
+// Usa la versión liviana que crea scripts/project-images.mjs, si existe
+function withLightImage(project: ProyectoWP) {
+  const { node } = project.camposProyecto.imagenPrincipal;
+  const file = `${path.parse(new URL(node.sourceUrl).pathname).name}.webp`;
+  if (existsSync(path.join(process.cwd(), "public", "proyectos", file))) {
+    node.mediumUrl = `/encodev-site/proyectos/${file}`;
+  }
+  return project;
 }
 
 // cache: la portada y la lista comparten una sola consulta a WordPress
@@ -54,7 +66,9 @@ export const getProjects = cache(async () => {
   const nodes: ProyectoWP[] = proyectos?.nodes ?? [];
 
   // "Finanzas" ya no se muestra, aunque siga publicado en WordPress.
-  return nodes.filter((p) => p.camposProyecto.nombreCliente !== "Finanzas");
+  return nodes
+    .filter((p) => p.camposProyecto.nombreCliente !== "Finanzas")
+    .map(withLightImage);
 });
 
 export const getTestimonials = async () => {

@@ -7,6 +7,7 @@ import ContactForm from "@/src/components/ContactForm";
 import Hero from "@/src/components/Hero";
 import JsonLd from "@/src/components/JsonLd";
 import Navbar from "@/src/components/Navbar";
+import Process from "@/src/components/Process";
 import Pricing from "@/src/components/Pricing";
 import Projects from "@/src/components/Projects";
 import Services from "@/src/components/Services";
@@ -17,18 +18,16 @@ import { getProjects } from "@/src/libs/wp";
 
 export default async function Home() {
   const projects = await getProjects();
-  const featured =
-    projects.find((p) => p.camposProyecto.nombreCliente === "HCT Solar") ??
-    projects[0];
 
   return (
     <div className="bg-brand-white text-brand-navy font-display selection:bg-brand-orange/20">
       <JsonLd data={homeSchema} />
       <Navbar />
-      <Hero featured={featured} />
+      <Hero projects={projects} />
       <Projects />
       <Services />
       <Pricing />
+      <Process />
       {/* <Testimonials /> */}
       {/* <AiLab /> */}
       <Faq />

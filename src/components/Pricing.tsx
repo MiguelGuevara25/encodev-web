@@ -5,7 +5,7 @@ const Pricing = () => {
   return (
     <section
       id="precios"
-      className="px-6 md:px-10 py-20 md:py-28 bg-brand-navy text-white scroll-mt-24"
+      className="px-6 md:px-10 py-20 md:py-28 bg-brand-navy text-white"
     >
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl mb-14">

@@ -27,7 +27,7 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
   }
 
   return (
-    <footer className="bg-brand-navy text-white px-6 md:px-10 pt-16 pb-10">
+    <footer className="bg-brand-navy text-white px-6 md:px-10 pt-16 pb-24">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
           <div className="col-span-2">
