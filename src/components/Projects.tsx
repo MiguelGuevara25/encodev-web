@@ -13,7 +13,7 @@ export default async function Projects() {
             Proyectos
           </h2>
           <p className="font-mono text-brand-sky text-sm pb-2">
-            [Páginas que he hecho]
+            [Trabajos realizados]
           </p>
         </div>
       </div>

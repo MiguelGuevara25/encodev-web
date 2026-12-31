@@ -25,9 +25,9 @@ export default function Hero() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
             <div>
               <p className="text-xl md:text-2xl text-brand-navy/70 max-w-lg leading-relaxed">
-                También hago cartas digitales para restaurantes, tiendas
-                virtuales y sistemas a medida. Trabajo solo desde 2024, así que
-                hablas directamente con quien hace tu proyecto.
+                Encodev también hace cartas digitales para restaurantes, tiendas
+                virtuales y sistemas a medida. Hablas directamente con quien
+                hace tu proyecto.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">

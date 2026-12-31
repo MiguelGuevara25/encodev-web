@@ -59,9 +59,9 @@ export default function Clases() {
             <span className="text-brand-orange">desarrollo web</span>
           </h1>
           <p className="text-lg md:text-xl text-brand-navy/70 leading-relaxed max-w-2xl mb-12">
-            Doy clases 1 a 1 o grupales a personas y equipos, y practicamos con
-            proyectos reales. Pronto lanzaré una plataforma con videos,
-            ejercicios y seguimiento de tu avance.
+            Clases 1 a 1 o grupales para personas y equipos, con práctica en
+            proyectos reales. Pronto habrá una plataforma con videos, ejercicios
+            y seguimiento de tu avance.
           </p>
           <a
             href={WHATSAPP_URL}

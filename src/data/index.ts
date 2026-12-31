@@ -12,7 +12,7 @@ export const services = [
   {
     title: "Proyectos a medida",
     description:
-      "Tiendas virtuales, sistemas web y automatizaciones. Cuéntame cómo trabajas hoy y qué quieres resolver, y te preparo una cotización.",
+      "Tiendas virtuales, sistemas web y automatizaciones. Explica cómo trabajas hoy y qué quieres resolver, y recibe una cotización.",
   },
 ];
 
@@ -63,12 +63,12 @@ export const plans: Plan[] = [
     price: "A cotizar",
     scope: "Se cotiza según lo que necesites.",
     includes: ["Tiendas virtuales", "Sistemas web", "Automatizaciones"],
-    cta: "Cuéntame qué necesitas",
+    cta: "Pedir cotización",
   },
 ];
 
 export const pricingNote =
-  "Se paga 50% al empezar y 50% al aprobar. El plazo corre desde que recibo tus textos y fotos. El dominio, el hosting y el mantenimiento no están incluidos. El panel puede sumar días a la entrega.";
+  "Se paga 50% al empezar y 50% al aprobar. El plazo corre desde que entregas tus textos y fotos. El dominio, el hosting y el mantenimiento no están incluidos. El panel puede sumar días a la entrega.";
 
 export const digitalMenu = {
   name: "Carta digital",
@@ -99,7 +99,7 @@ export const faqs = [
   },
   {
     q: "¿Cuánto demora?",
-    a: "Los días se cuentan desde que recibo tus textos y fotos. Si agregas el panel, puede demorar un poco más.",
+    a: "Los días se cuentan desde que entregas tus textos y fotos. Si agregas el panel, puede demorar un poco más.",
     list: [
       "Landing page: de 5 a 7 días útiles.",
       "Página web: de 7 a 12 días útiles.",
@@ -112,7 +112,7 @@ export const faqs = [
   },
   {
     q: "¿Qué pasa después de la entrega?",
-    a: "Las landing pages y páginas web tienen 1 semana de soporte, y en ese tiempo corrijo cualquier error sin costo. Las 2 rondas de cambios también están incluidas. El mantenimiento va aparte: los cambios que pidas después se cotizan. Cambiar un color cuesta poco; agregar una sección o una función cuesta más. En proyectos a medida, el plazo y el soporte se definen en la cotización, según lo que necesites.",
+    a: "Las landing pages y páginas web tienen 1 semana de soporte, y en ese tiempo cualquier error se corrige sin costo. Las 2 rondas de cambios también están incluidas. El mantenimiento va aparte: los cambios que pidas después se cotizan. Cambiar un color cuesta poco; agregar una sección o una función cuesta más. En proyectos a medida, el plazo y el soporte se definen en la cotización, según lo que necesites.",
   },
 ];
 
@@ -120,5 +120,5 @@ export const TRUST_METRICS = [
   { value: "48 h", label: "Máximo para enviarte un presupuesto" },
   { value: "100%", label: "Remoto, desde Lima" },
   { value: "50/50", label: "Mitad al empezar, mitad al aprobar" },
-  { value: "1 a 1", label: "Hablas directo conmigo" },
+  { value: "1 a 1", label: "Trato directo" },
 ] as const;

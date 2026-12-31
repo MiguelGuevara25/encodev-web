@@ -84,10 +84,10 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
               Solicitar cotización
             </p>
             <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-navy">
-              Cuéntame tu proyecto
+              Cuenta tu proyecto
             </h3>
             <p className="mt-2 text-sm sm:text-base text-brand-navy/60 max-w-md">
-              Con estos datos te preparo un presupuesto. Te respondo en menos de 48 horas.
+              Completa estos datos y recibe un presupuesto en menos de 48 horas.
             </p>
           </div>
           <button
@@ -236,7 +236,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                   Envía el mensaje en WhatsApp
                 </h4>
                 <p className="mt-2 text-brand-navy/60 max-w-md mx-auto">
-                  Tu solicitud ya está escrita ahí. Cuando la envíes, te respondo en menos de 48 horas con un presupuesto.
+                  Tu solicitud ya está escrita ahí. Cuando la envíes, recibirás un presupuesto en menos de 48 horas.
                 </p>
               </div>
               <div className="flex flex-col gap-3">

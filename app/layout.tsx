@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
   title: "Encodev — Desarrollo web profesional en Lima",
   description:
-    "Páginas web desde S/650, cartas digitales para restaurantes y proyectos a medida para negocios en Perú. Trabajo desde Lima.",
+    "Páginas web desde S/650, cartas digitales para restaurantes y proyectos a medida para negocios en Lima y todo el Perú.",
   keywords: [
     "desarrollo web Lima",
     "páginas web Perú",

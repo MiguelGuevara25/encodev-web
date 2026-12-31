@@ -24,11 +24,11 @@ export default function CTA() {
           Contacto
         </p>
         <h2 className="text-5xl md:text-8xl font-extrabold tracking-tighter mb-10 leading-[0.9]">
-          Escríbeme{" "}
+          Escribe{" "}
           <span className="text-brand-orange italic">por WhatsApp</span>
         </h2>
         <p className="text-lg md:text-xl text-brand-navy/60 max-w-2xl mb-12 leading-relaxed">
-          Dime qué negocio tienes y qué necesitas. Te envío un presupuesto en
+          Cuenta qué negocio tienes y qué necesitas. Recibes un presupuesto en
           menos de 48 h.
         </p>
 
