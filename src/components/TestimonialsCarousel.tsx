@@ -38,7 +38,7 @@ export default function TestimonialsCarousel({ testimonials }: Props) {
             </h2>
           </div>
 
-          {total > 0 && (
+          {total > 1 && (
             <div className="flex items-center gap-3 font-mono text-xs text-brand-navy/50">
               <button
                 type="button"

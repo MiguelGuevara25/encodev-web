@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import QuoteModal from "./QuoteModal";
-import { CLIENT_LOGOS, TRUST_METRICS } from "../data";
+import { TRUST_METRICS } from "../data";
 
 export default function Hero() {
   const [open, setOpen] = useState(false);
@@ -71,28 +71,6 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* Logos de clientes — reemplazar con marcas reales */}
-      <div
-        aria-label="Clientes"
-        className="py-6 border-b border-brand-navy/10 bg-brand-white overflow-hidden"
-      >
-        <div className="animate-marquee flex w-max gap-16 whitespace-nowrap font-mono text-sm uppercase tracking-[0.3em] text-brand-navy/30">
-          {[
-            ...CLIENT_LOGOS,
-            ...CLIENT_LOGOS,
-            ...CLIENT_LOGOS,
-            ...CLIENT_LOGOS,
-          ].map((c, i) => (
-            <span key={i} className="flex items-center gap-16">
-              {c}
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-brand-orange/40"
-                aria-hidden
-              />
-            </span>
-          ))}
-        </div>
-      </div>
       <QuoteModal open={open} onClose={() => setOpen(false)} />
     </>
   );

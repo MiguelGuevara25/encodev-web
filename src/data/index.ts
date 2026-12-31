@@ -116,8 +116,6 @@ export const faqs = [
   },
 ];
 
-export const CLIENT_LOGOS = ["Nexus Group", "Lumina Retail"] as const;
-
 export const TRUST_METRICS = [
   { value: "48 h", label: "Respuesta con presupuesto" },
   { value: "100%", label: "Remoto · LatAm y España" },

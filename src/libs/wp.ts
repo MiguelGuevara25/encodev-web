@@ -1,4 +1,5 @@
 import axios from "axios";
+import { TestimonialWP } from "../interface";
 
 const WP_GRAPHQL_URL = "https://admin.encodev.site/graphql";
 
@@ -77,5 +78,10 @@ export const getTestimonials = async () => {
   `;
 
   const { testimonios } = await fetchWP(query);
-  return testimonios?.nodes ?? [];
+  const nodes: TestimonialWP[] = testimonios?.nodes ?? [];
+
+  // Testimonio de ejemplo que sigue en WordPress: no es real, no mostrarlo.
+  return nodes.filter(
+    (t) => t.camposTestimonios.resultadoClave !== "3x más prospectos",
+  );
 };
