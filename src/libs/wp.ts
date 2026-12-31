@@ -26,6 +26,19 @@ async function fetchWP(query: string) {
   }
 }
 
+// Captura en celular: public/proyectos-celular/<nombre-del-cliente>.webp
+function withMobileImage(project: ProyectoWP): ProyectoWP {
+  const slug = project.camposProyecto.nombreCliente
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-");
+  const file = path.join("proyectos-celular", `${slug}.webp`);
+  if (!existsSync(path.join(process.cwd(), "public", file))) return project;
+  return { ...project, mobileImage: `/encodev-site/proyectos-celular/${slug}.webp` };
+}
+
 // Usa la versión liviana que crea scripts/project-images.mjs, si existe
 function withLightImage(project: ProyectoWP) {
   const { node } = project.camposProyecto.imagenPrincipal;
@@ -68,7 +81,8 @@ export const getProjects = cache(async () => {
   // "Finanzas" ya no se muestra, aunque siga publicado en WordPress.
   return nodes
     .filter((p) => p.camposProyecto.nombreCliente !== "Finanzas")
-    .map(withLightImage);
+    .map(withLightImage)
+    .map(withMobileImage);
 });
 
 export const getTestimonials = async () => {

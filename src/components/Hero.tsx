@@ -15,7 +15,7 @@ export default function Hero({ projects }: { projects: ProyectoWP[] }) {
           <div className="max-w-6xl mx-auto">
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[6rem] font-extrabold leading-[0.95] tracking-[-0.04em] mb-8">
               La página web de tu negocio,{" "}
-              <span className="text-brand-orange-text">desde S/650</span>
+              <span className="text-brand-orange-text whitespace-nowrap">desde S/650</span>
             </h1>
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
               <p className="text-lg text-brand-navy/80 max-w-xl leading-relaxed">
@@ -27,7 +27,7 @@ export default function Hero({ projects }: { projects: ProyectoWP[] }) {
               <div className="flex flex-wrap gap-4 shrink-0">
                 <button
                   type="button"
-                  onClick={openQuote}
+                  onClick={() => openQuote()}
                   className="px-8 py-4 bg-brand-navy text-white font-bold rounded-full hover:bg-brand-orange hover:text-brand-ink transition-colors duration-300"
                 >
                   Solicitar cotización

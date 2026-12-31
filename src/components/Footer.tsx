@@ -16,7 +16,7 @@ const linkClass =
 
 export default function Footer({ isHome = true }: { isHome?: boolean }) {
   const WHATSAPP_URL =
-    "https://wa.me/51931130017?text=Hola%20Encodev%2C%20quiero%20un%20presupuesto%20para%20mi%20proyecto.";
+    "https://wa.me/51931130017?text=Hola%20Encodev%2C%20quiero%20una%20cotizaci%C3%B3n%20para%20mi%20proyecto.";
 
   type CtaSource = "hero" | "footer_cta" | "nav";
   function trackCta(channel: "whatsapp", source: CtaSource) {
@@ -29,8 +29,8 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
   return (
     <footer className="bg-brand-navy text-white px-6 md:px-10 pt-16 pb-24">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
-          <div className="col-span-2">
+        <div className="grid md:grid-cols-[2fr_1fr_1.5fr] gap-10 mb-16">
+          <div>
             <div>
               <Image src={Logo} alt="Logo Encodev" width={160} height={31} />
             </div>
@@ -42,7 +42,7 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
             <p className="font-bold text-white mb-3">
               Navegación
             </p>
-            <ul className="text-white/80">
+            <ul className="grid grid-cols-2 md:block text-white/80">
               {NAV_LINKS.map(({ hash, label }) => (
                 <li key={hash}>
                   {isHome ? (
@@ -78,7 +78,7 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
                   href="mailto:encode_dev@hotmail.com"
                   className={linkClass}
                 >
-                  Correo
+                  encode_dev@hotmail.com
                 </a>
               </li>
               <li>
@@ -89,7 +89,7 @@ export default function Footer({ isHome = true }: { isHome?: boolean }) {
                   onClick={() => trackCta("whatsapp", "nav")}
                   className={linkClass}
                 >
-                  WhatsApp
+                  WhatsApp: +51 931 130 017
                 </a>
               </li>
             </ul>

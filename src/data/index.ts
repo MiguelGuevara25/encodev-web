@@ -8,8 +8,6 @@ export const services = [
     title: "Carta digital",
     description:
       "Tus clientes escanean un código QR y ven la carta de tu restaurante en su celular. También puedes compartirla con un enlace. Incluye panel.",
-    href: "/carta-digital",
-    linkLabel: "Ver la carta digital",
   },
   {
     title: "Proyectos a medida",
@@ -25,7 +23,7 @@ type Plan = {
   scope: string;
   includes: string[];
   optional?: string;
-  cta: string;
+  excludes: string;
   featured?: boolean;
 };
 
@@ -42,7 +40,7 @@ export const plans: Plan[] = [
       "Entrega en 5 a 7 días útiles",
     ],
     optional: "panel para editar textos y fotos, + S/150.",
-    cta: "Pedir presupuesto",
+    excludes: "dominio, hosting ni mantenimiento.",
   },
   {
     name: "Página web",
@@ -56,7 +54,7 @@ export const plans: Plan[] = [
       "Entrega en 7 a 12 días útiles",
     ],
     optional: "panel para editar textos y fotos, + S/200.",
-    cta: "Pedir presupuesto",
+    excludes: "dominio, hosting ni mantenimiento.",
     featured: true,
   },
   {
@@ -65,12 +63,12 @@ export const plans: Plan[] = [
     price: "A cotizar",
     scope: "Se cotiza según lo que necesites.",
     includes: ["Tiendas virtuales", "Sistemas web", "Automatizaciones"],
-    cta: "Pedir cotización",
+    excludes: "dominio, hosting ni mantenimiento.",
   },
 ];
 
 export const pricingNote =
-  "Los precios incluyen IGV. Se paga 50% al empezar y 50% al aprobar. El plazo corre desde que entregas tus textos y fotos. El dominio, el hosting y el mantenimiento no están incluidos. El panel puede sumar días a la entrega.";
+  "Los precios incluyen IGV. Se paga 50% al empezar y 50% al aprobar. El plazo corre desde que entregas tus textos y fotos. El panel puede sumar días a la entrega.";
 
 export const processSteps = [
   {
@@ -78,7 +76,7 @@ export const processSteps = [
     text: "Por WhatsApp o con el formulario. Cuenta qué negocio tienes y qué quieres lograr.",
   },
   {
-    title: "Recibe tu presupuesto",
+    title: "Recibe tu cotización",
     text: "Llega en menos de 48 h, junto con los siguientes pasos.",
   },
   {
@@ -109,18 +107,12 @@ export const paymentNote =
 
 export const faqs = [
   {
-    q: "¿Cuánto cuesta?",
-    a: "Depende de lo que necesites. Estos precios incluyen IGV:",
-    list: [
-      "Landing page: desde S/650. El panel para editar textos y fotos es opcional y suma S/150.",
-      "Página web de hasta 5 páginas: desde S/1,000. El panel es opcional y suma S/200.",
-      "Carta digital para restaurantes: S/29 al mes o S/290 al año, más S/99 de activación. Incluye panel.",
-      "Tiendas virtuales, sistemas web y automatizaciones: se cotizan según lo que necesites.",
-    ],
+    q: "¿El dominio y el hosting están incluidos?",
+    a: "No. El dominio es la dirección de tu web y el hosting es el servicio que la mantiene en internet. En landing pages, páginas web y proyectos a medida se pagan aparte. Para la carta digital no necesitas contratar ninguno de los dos.",
   },
   {
-    q: "¿Cómo se paga?",
-    a: "En landing pages, páginas web y proyectos a medida se paga 50% al empezar y 50% al aprobar. La carta digital se paga al mes o al año, más la activación. Puedes pagar por transferencia, Yape o Plin.",
+    q: "¿Qué pasa después de la entrega?",
+    a: "Las landing pages y páginas web tienen 1 semana de soporte, y en ese tiempo cualquier error se corrige sin costo. Las 2 rondas de cambios también están incluidas. El mantenimiento va aparte: los cambios que pidas después se cotizan. Cambiar un color cuesta poco; agregar una sección o una función cuesta más. En proyectos a medida, el plazo y el soporte se definen en la cotización, según lo que necesites.",
   },
   {
     q: "¿Cuánto demora?",
@@ -132,17 +124,23 @@ export const faqs = [
     ],
   },
   {
-    q: "¿El dominio y el hosting están incluidos?",
-    a: "No. El dominio es la dirección de tu web y el hosting es el servicio que la mantiene en internet. En landing pages, páginas web y proyectos a medida se pagan aparte. Para la carta digital no necesitas contratar ninguno de los dos.",
+    q: "¿Cómo se paga?",
+    a: "En landing pages, páginas web y proyectos a medida se paga 50% al empezar y 50% al aprobar. La carta digital se paga al mes o al año, más la activación. Puedes pagar por transferencia, Yape o Plin.",
   },
   {
-    q: "¿Qué pasa después de la entrega?",
-    a: "Las landing pages y páginas web tienen 1 semana de soporte, y en ese tiempo cualquier error se corrige sin costo. Las 2 rondas de cambios también están incluidas. El mantenimiento va aparte: los cambios que pidas después se cotizan. Cambiar un color cuesta poco; agregar una sección o una función cuesta más. En proyectos a medida, el plazo y el soporte se definen en la cotización, según lo que necesites.",
+    q: "¿Cuánto cuesta?",
+    a: "Depende de lo que necesites. Estos precios incluyen IGV:",
+    list: [
+      "Landing page: desde S/650. El panel para editar textos y fotos es opcional y suma S/150.",
+      "Página web de hasta 5 páginas: desde S/1,000. El panel es opcional y suma S/200.",
+      "Carta digital para restaurantes: S/29 al mes o S/290 al año, más S/99 de activación. Incluye panel.",
+      "Tiendas virtuales, sistemas web y automatizaciones: se cotizan según lo que necesites.",
+    ],
   },
 ];
 
 export const TRUST_METRICS = [
-  { value: "48 h", label: "Máximo para enviarte un presupuesto" },
+  { value: "48 h", label: "Máximo para enviarte una cotización" },
   { value: "100%", label: "Remoto, desde Lima" },
   { value: "50/50", label: "Mitad al empezar, mitad al aprobar" },
   { value: "1 a 1", label: "Trato directo" },

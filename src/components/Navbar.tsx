@@ -72,7 +72,7 @@ export default function Navbar() {
           ))}
           <button
             type="button"
-            onClick={openQuote}
+            onClick={() => openQuote()}
             className="px-6 py-3 rounded-full bg-brand-orange text-brand-ink hover:bg-white transition-colors"
           >
             Solicitar cotización

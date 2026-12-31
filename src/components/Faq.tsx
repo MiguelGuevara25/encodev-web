@@ -51,7 +51,7 @@ const Faq = () => {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-brand-navy/80 leading-relaxed max-w-3xl pr-14">
+                    <p className="text-brand-navy/80 leading-relaxed max-w-2xl pr-14">
                       {f.a}
                     </p>
                     {f.list && (

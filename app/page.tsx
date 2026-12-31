@@ -19,6 +19,10 @@ import { getProjects } from "@/src/libs/wp";
 export default async function Home() {
   const projects = await getProjects();
 
+  const example =
+    projects.find((p) => p.camposProyecto.nombreCliente === "Comfisa") ??
+    projects[0];
+
   return (
     <div className="bg-brand-white text-brand-navy font-display selection:bg-brand-orange/20">
       <JsonLd data={homeSchema} />
@@ -26,7 +30,7 @@ export default async function Home() {
         <Navbar />
         <main id="contenido">
           <Hero projects={projects} />
-          <Services />
+          <Services example={example} />
           <Projects />
           <Process />
           <Pricing />

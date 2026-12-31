@@ -20,6 +20,20 @@ body {
   font-family: var(--font-sans);
 }
 
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+}
+
 html {
   scroll-behavior: smooth !important;
   /* Alto del menú fijo, para que no tape el inicio de cada sección */

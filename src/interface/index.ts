@@ -15,6 +15,8 @@ interface Projects {
 
 export interface ProyectoWP {
   id: string;
+  /** Captura en celular, si hay una en public/proyectos-celular */
+  mobileImage?: string;
   camposProyecto: Projects;
 }
 

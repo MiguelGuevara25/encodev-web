@@ -9,7 +9,7 @@ import FieldError from "./FieldError";
 const WEB3FORMS_ACCESS_KEY = "ff1f08df-9201-4108-8e0b-7f8b4c1311d2";
 const WEB3FORMS_URL = "https://api.web3forms.com/submit";
 const WHATSAPP_URL =
-  "https://wa.me/51931130017?text=Hola%20Encodev%2C%20quiero%20un%20presupuesto%20para%20mi%20proyecto.";
+  "https://wa.me/51931130017?text=Hola%20Encodev%2C%20quiero%20una%20cotizaci%C3%B3n%20para%20mi%20proyecto.";
 
 const labelClass = "block text-sm font-bold text-brand-navy mb-2";
 const fieldClass =
@@ -110,7 +110,7 @@ const ContactForm = () => {
             ¿Qué necesita tu negocio?
           </h2>
           <p className="text-brand-navy/80 leading-relaxed">
-            Recibe un presupuesto y los siguientes pasos en menos de 48 h. Si
+            Recibe una cotización y los siguientes pasos en menos de 48 h. Si
             todavía no sabes qué servicio elegir, escríbelo en el mensaje.
           </p>
           <p className="mt-4 text-sm text-brand-navy/80 leading-relaxed">
@@ -124,7 +124,7 @@ const ContactForm = () => {
             onClick={trackWhatsApp}
             className="mt-3 inline-block px-8 py-4 bg-brand-orange text-brand-ink font-bold rounded-full hover:bg-brand-navy hover:text-white transition-colors"
           >
-            Pedir presupuesto por WhatsApp
+            Escribir por WhatsApp
           </a>
         </div>
 

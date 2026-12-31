@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { digitalMenu, plans, pricingNote } from "../data";
+import QuoteButton from "./QuoteButton";
 
 const Pricing = () => {
   return (
@@ -25,11 +26,6 @@ const Pricing = () => {
                   : "bg-white/5 border-white/10 hover:border-white/30"
               }`}
             >
-              {p.featured && (
-                <span className="absolute -top-3 left-8 text-xs font-bold bg-brand-ink text-white px-3 py-1.5 rounded-full">
-                  Destacada
-                </span>
-              )}
               <h3 className="text-3xl font-extrabold tracking-tighter mb-6">
                 {p.name}
               </h3>
@@ -65,28 +61,31 @@ const Pricing = () => {
               </ul>
               {p.optional && (
                 <p
-                  className={`text-sm leading-relaxed mb-8 pt-6 border-t ${
+                  className={`text-sm leading-relaxed mb-4 pt-6 border-t ${
                     p.featured ? "border-brand-ink/30" : "border-white/10"
                   }`}
                 >
                   <span className="font-bold">Opcional:</span> {p.optional}
                 </p>
               )}
-              <a
-                href="#formulario"
+              <p
+                className={`text-sm leading-relaxed mb-8 ${p.featured ? "text-brand-ink" : "text-white/80"}`}
+              >
+                <span className="font-bold">No incluye:</span> {p.excludes}
+              </p>
+              <QuoteButton
+                service={p.name}
                 className={`mt-auto w-full text-center px-5 py-3 rounded-full font-bold transition-colors ${
                   p.featured
                     ? "bg-brand-ink text-white hover:bg-brand-navy"
                     : "bg-brand-orange text-brand-ink hover:bg-white"
                 }`}
-              >
-                {p.cta}
-              </a>
+              />
             </article>
           ))}
         </div>
 
-        <p className="mt-10 text-sm text-white/80 leading-relaxed max-w-3xl">
+        <p className="mt-10 text-sm text-white/80 leading-relaxed max-w-xl">
           {pricingNote}
         </p>
 
@@ -115,12 +114,12 @@ const Pricing = () => {
               Más {digitalMenu.activation} de activación. Incluye IGV.
             </p>
           </div>
-          <a
-            href="#formulario"
+          <QuoteButton
+            service="Carta digital"
             className="shrink-0 text-center px-8 py-3 rounded-full font-bold bg-brand-orange text-brand-ink hover:bg-white transition-colors"
           >
             Pedir mi carta digital
-          </a>
+          </QuoteButton>
         </article>
       </div>
     </section>

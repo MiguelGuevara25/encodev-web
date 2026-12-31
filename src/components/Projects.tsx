@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { getProjects } from "../libs/wp";
+import ProjectImage from "./ProjectImage";
 import ProjectsCarousel from "./ProjectsCarousel";
 
 export default async function Projects() {
@@ -27,16 +27,13 @@ export default async function Projects() {
           return (
             <li
               key={p.id}
-              className="group relative snap-start shrink-0 w-[85%] sm:w-[70%] md:w-[55%] lg:w-[42%] max-w-xl"
+              className="group relative snap-start shrink-0 w-[78%] sm:w-[60%] md:w-[55%] lg:w-[42%] max-w-xl"
             >
               <div className="overflow-hidden rounded-2xl mb-6 bg-white/10">
-                <Image
-                  src={node.mediumUrl ?? node.sourceUrl}
-                  alt={`${node.altText}`}
-                  width={768}
-                  height={480}
-                  loading="lazy"
-                  className="w-full aspect-16/10 object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                <ProjectImage
+                  project={p}
+                  alt={node.altText || `Página web de ${nombreCliente}`}
+                  className="group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                 />
               </div>
               <h3 className="text-2xl font-bold text-white mb-1">

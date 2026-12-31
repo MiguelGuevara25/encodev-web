@@ -7,6 +7,8 @@ import FieldError from "./FieldError";
 
 type QuoteModalProps = {
   open: boolean;
+  /** Servicio que la persona eligió antes de abrir la ventana */
+  service?: string;
   onClose: () => void;
 };
 
@@ -20,7 +22,7 @@ type QuoteFormValues = {
 
 const WHATSAPP_NUMBER = "51931130017";
 
-export default function QuoteModal({ open, onClose }: QuoteModalProps) {
+export default function QuoteModal({ open, service, onClose }: QuoteModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [sent, setSent] = useState(false);
 
@@ -28,6 +30,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<QuoteFormValues>({
     defaultValues: {
@@ -46,13 +49,14 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
 
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    if (service) setValue("projectType", service);
     dialog.showModal();
     document.getElementById("quote-name")?.focus();
     return () => {
       document.body.style.overflow = originalOverflow;
       dialog.close();
     };
-  }, [open]);
+  }, [open, service, setValue]);
 
   const onSubmit = (data: QuoteFormValues) => {
     const message =
@@ -98,7 +102,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
               Cuenta tu proyecto
             </h2>
             <p className="mt-2 text-sm sm:text-base text-brand-navy/80 max-w-md">
-              Completa estos datos y recibe un presupuesto en menos de 48 horas.
+              Completa estos datos y recibe una cotización en menos de 48 horas.
             </p>
           </div>
           <button
@@ -262,7 +266,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                   Envía el mensaje en WhatsApp
                 </h3>
                 <p className="mt-2 text-brand-navy/80 max-w-md mx-auto">
-                  Tu solicitud ya está escrita ahí. Cuando la envíes, recibirás un presupuesto en menos de 48 horas.
+                  Tu solicitud ya está escrita ahí. Cuando la envíes, recibirás una cotización en menos de 48 horas.
                 </p>
               </div>
               <div className="flex flex-col gap-3">

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { ProyectoWP } from "../interface";
+import ProjectImage from "./ProjectImage";
 
 export default function ProjectStrip({ projects }: { projects: ProyectoWP[] }) {
   const [paused, setPaused] = useState(false);
@@ -13,23 +13,21 @@ export default function ProjectStrip({ projects }: { projects: ProyectoWP[] }) {
       aria-hidden={copy || undefined}
       className={`flex shrink-0 gap-5 pr-5 ${copy ? "strip-copy" : ""}`}
     >
-      {projects.map(({ id, camposProyecto: p }, i) => (
-        <li key={id} className="w-[max(18rem,28vw)] shrink-0">
-          <Image
-            src={
-              p.imagenPrincipal.node.mediumUrl ??
-              p.imagenPrincipal.node.sourceUrl
-            }
-            alt={copy ? "" : `Página web de ${p.nombreCliente}`}
-            width={768}
-            height={480}
-            loading={!copy && i < 2 ? "eager" : "lazy"}
-            fetchPriority={!copy && i === 0 ? "high" : "auto"}
-            className="w-full aspect-16/10 object-cover object-top rounded-2xl border border-brand-navy/15"
-          />
-          <p className="mt-3 text-sm text-brand-navy/80">{p.nombreCliente}</p>
-        </li>
-      ))}
+      {projects.map((project, i) => {
+        const name = project.camposProyecto.nombreCliente;
+        return (
+          <li key={project.id} className="w-44 md:w-[max(18rem,28vw)] shrink-0">
+            <ProjectImage
+              project={project}
+              alt={copy ? "" : `Página web de ${name}`}
+              eager={!copy && i < 2}
+              priority={!copy && i === 0}
+              className="rounded-2xl border border-brand-navy/15"
+            />
+            <p className="mt-3 text-sm text-brand-navy/80">{name}</p>
+          </li>
+        );
+      })}
     </ul>
   );
 
