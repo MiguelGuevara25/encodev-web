@@ -51,6 +51,7 @@ export const homeSchema = {
             "@type": "PriceSpecification",
             minPrice: amount(p.price),
             priceCurrency: "PEN",
+            valueAddedTaxIncluded: true,
           },
         },
       }),
@@ -63,6 +64,7 @@ const menuPrice = (name: string, price: string, unitText?: string) => ({
   name,
   price: amount(price),
   priceCurrency: "PEN",
+  valueAddedTaxIncluded: true,
   ...(unitText && { unitText }),
 });
 

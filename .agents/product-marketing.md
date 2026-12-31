@@ -19,7 +19,7 @@
 | Proyecto a medida | A cotizar | Tiendas virtuales, sistemas web y automatizaciones. Plazo y soporte según cotización |
 | Carta digital | S/29 al mes o S/290 al año, más S/99 de activación | Panel, enlace y código QR. No hace falta contratar dominio ni hosting |
 
-**Condiciones:** 50% al empezar y 50% al aprobar (no aplica a la carta digital). El plazo corre desde que se reciben textos y fotos. Dominio, hosting y mantenimiento no incluidos en landing pages, páginas web ni proyectos a medida. El panel puede sumar días. Pago por transferencia, Yape o Plin.
+**Condiciones:** Los precios incluyen IGV. 50% al empezar y 50% al aprobar (no aplica a la carta digital). El plazo corre desde que se reciben textos y fotos. Dominio, hosting y mantenimiento no incluidos en landing pages, páginas web ni proyectos a medida. El panel puede sumar días. Pago por transferencia, Yape o Plin.
 **Servicio secundario:** clases y mentoría, en página aparte.
 
 ## Clientes ideales

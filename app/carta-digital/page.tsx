@@ -125,7 +125,7 @@ export default function CartaDigital() {
               </p>
               <p className="text-lg font-bold mb-8">
                 {digitalMenu.monthly} o {digitalMenu.yearly}, más{" "}
-                {digitalMenu.activation} de activación
+                {digitalMenu.activation} de activación. Incluye IGV.
               </p>
               <div className="flex flex-wrap gap-4">
                 <a

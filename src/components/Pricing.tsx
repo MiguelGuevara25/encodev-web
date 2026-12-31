@@ -112,7 +112,7 @@ const Pricing = () => {
               {digitalMenu.yearly}
             </p>
             <p className="mt-2 text-sm text-white/80">
-              Más {digitalMenu.activation} de activación.
+              Más {digitalMenu.activation} de activación. Incluye IGV.
             </p>
           </div>
           <a

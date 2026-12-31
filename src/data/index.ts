@@ -70,7 +70,7 @@ export const plans: Plan[] = [
 ];
 
 export const pricingNote =
-  "Se paga 50% al empezar y 50% al aprobar. El plazo corre desde que entregas tus textos y fotos. El dominio, el hosting y el mantenimiento no están incluidos. El panel puede sumar días a la entrega.";
+  "Los precios incluyen IGV. Se paga 50% al empezar y 50% al aprobar. El plazo corre desde que entregas tus textos y fotos. El dominio, el hosting y el mantenimiento no están incluidos. El panel puede sumar días a la entrega.";
 
 export const digitalMenu = {
   name: "Carta digital",
@@ -87,7 +87,7 @@ export const paymentNote =
 export const faqs = [
   {
     q: "¿Cuánto cuesta?",
-    a: "Depende de lo que necesites:",
+    a: "Depende de lo que necesites. Estos precios incluyen IGV:",
     list: [
       "Landing page: desde S/650. El panel para editar textos y fotos es opcional y suma S/150.",
       "Página web de hasta 5 páginas: desde S/1,000. El panel es opcional y suma S/200.",
